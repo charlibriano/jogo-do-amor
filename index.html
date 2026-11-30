@@ -103,6 +103,7 @@ button:disabled{opacity:.45}
 .reel b{font:800 15px Nunito;display:block;min-height:22px}
 .opts{display:grid;gap:8px}
 .opts button{background:rgba(255,255,255,.1);color:var(--ink);box-shadow:none;text-align:left;font:600 15px/1.3 Nunito;padding:10px 14px;min-height:56px}
+#endBd .opts{gap:6px}#endBd .opts button{min-height:44px;padding:7px 12px;font-size:14px}
 .opts button.sel{background:var(--gold);color:#3a0b19}
 /* tela inicial */
 #home{background:radial-gradient(120% 70% at 50% 0%,#7a1a36,#2a0912 70%);padding:0}
@@ -216,6 +217,7 @@ svg.path{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 #tOv.show{display:flex;animation:flash .5s ease-in-out 4 alternate}
 #tOv b{font:400 72px/1 Marcellus,serif}#tOv small{font-weight:800;font-size:15px}
 @keyframes flash{from{background:rgba(255,196,106,.95)}to{background:rgba(255,90,120,.95)}}
+.mn{position:absolute;font:900 14px Nunito;color:#ff8a8a;text-shadow:0 1px 4px #000;white-space:nowrap}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -254,9 +256,9 @@ svg.path{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
   <p class="err" id="nErr"></p>
   <button id="startBtn">Jogar</button>
   <div class="rules">
-    <div><span class="coin"></span>Acertou ou cumpriu, ganha ficha. Quem tiver mais no fim escolhe o prêmio da noite.</div>
+    <div><span class="coin"></span>Acertou ou cumpriu, ganha ficha. No fim, quem perdeu faz o que quem ganhou quiser.</div>
     <div><svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7-6.3-3.6L5.7 21l1.5-7L2 9.3l7-.8z"/></svg>Errou, paga prenda. A cada fase nova, tira uma peça de roupa.</div>
-    <div><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.6-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6C19 16.4 12 21 12 21z"/></svg>Qualquer desafio pode ser pulado, sem perguntas.</div>
+    <div><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.6-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6C19 16.4 12 21 12 21z"/></svg>Pode pular qualquer desafio, mas pular custa 1 ficha.</div>
   </div>
 </div></div>
 
@@ -320,7 +322,7 @@ const PR=[
  ['Tire a sua roupa de baixo, devagar, olhando para {p}.','Fique só de roupa íntima até o fim do jogo.','Toque {p} intimamente do jeito que ele(a) pedir, por 1 minuto.','Deixe {p} te tocar intimamente por 1 minuto, sem se mexer.','Faça uma massagem íntima em {p} com lubrificante por 1 minuto.','Provoque {p} só com a boca, sem as mãos, por 30 segundos.'],
  ['Fique sem roupa até o fim do jogo.','{p} escolhe a posição de hoje e você topa.','Por 2 minutos, dê prazer a {p} do jeito que ele(a) mandar.','Sexo oral em {p} por 1 minuto, se os dois toparam. Se não, mãos.','Olhos vendados: {p} decide o que fazer com o seu corpo por 2 minutos.','Leve {p} quase até o limite e pare. Faça isso 2 vezes.']
 ];
-const PREMIOS=['Escolhe a posição da noite','Ganha 5 minutos de massagem íntima','Comanda a noite: o outro obedece','Recebe sexo oral, se os dois toparam','Escolhe onde vai ser: cama, sofá ou chuveiro','Escolhe o que o outro veste (ou não) na próxima vez'];
+const PREMIOS=['Sexo oral em mim, se os dois toparam','Strip-tease só para mim, do jeito que eu pedir','Me dar prazer só com as mãos até eu mandar parar','Ficar de olhos vendados e me deixar fazer o que eu quiser','Transar na posição que eu escolher','Me levar quase ao limite e parar, três vezes, antes de deixar eu chegar lá','Banho juntos, e você me ensaboa inteiro(a)','O que eu quiser (digo na hora)'];
 const ACT=['Beije','Massageie','Acaricie','Sopre','Mordisque','Lamba'];
 const PARTS=[['o pescoço','a orelha','a boca','a nuca','a barriga','as costas'],['o peito','as coxas','a barriga','o pescoço','as costas','o bumbum'],['o peito','o bumbum','a lombar','{gen}','o pescoço'],['{gen}','o peito','o bumbum','{gen}','onde ele(a) escolher']];
 const TIMES=[15,20,30,45,60];
@@ -363,6 +365,7 @@ function hearts(n){if(RM)return;const l=fxLayer(),W=innerWidth,H=innerHeight;for
  e.animate([{transform:'translate(0,0) scale(.4) rotate(0)',opacity:0},{opacity:1,offset:.15},{transform:`translate(${(Math.random()-.5)*120}px,${-H*(.35+Math.random()*.35)}px) scale(1) rotate(${(Math.random()-.5)*60}deg)`,opacity:0}],{duration:1300+Math.random()*900,delay:Math.random()*250,easing:'cubic-bezier(.2,.7,.3,1)',fill:'forwards'}).onfinish=()=>e.remove()}}
 function coinFly(j){if(RM)return;const chip=$('score').children[j];if(!chip)return;const r=chip.getBoundingClientRect(),l=fxLayer(),e=document.createElement('span');e.className='coin fc';const sx=innerWidth/2,sy=innerHeight*.55;e.style.cssText=`left:${sx}px;top:${sy}px`;l.appendChild(e);
  e.animate([{transform:'translate(-50%,-50%) scale(1.8)'},{transform:`translate(${r.right-34-sx}px,${r.top+r.height/2-sy}px) translate(-50%,-50%) scale(1)`}],{duration:750,easing:'cubic-bezier(.5,-0.3,.4,1)',fill:'forwards'}).onfinish=()=>{e.remove();chip.animate([{transform:'scale(1)'},{transform:'scale(1.08)'},{transform:'scale(1)'}],{duration:300})}}
+function minus(j){const chip=$('score').children[j];if(!chip||RM)return;const r=chip.getBoundingClientRect(),e=document.createElement('span');e.className='mn';e.textContent='−1 ficha';e.style.cssText=`left:${r.right-50}px;top:${r.bottom}px`;fxLayer().appendChild(e);e.animate([{transform:'translate(-50%,0)',opacity:1},{transform:'translate(-50%,26px)',opacity:0}],{duration:1400,easing:'ease-out',fill:'forwards'}).onfinish=()=>e.remove();chip.animate([{transform:'translateX(0)'},{transform:'translateX(-5px)'},{transform:'translateX(5px)'},{transform:'translateX(0)'}],{duration:300})}
 function sparkle(){if(RM)return;const t=$('pinB');if(!t)return;const r=t.getBoundingClientRect(),l=fxLayer();for(let i=0;i<6;i++){const e=document.createElement('span');e.className='sp';e.style.cssText=`left:${r.left+r.width/2}px;top:${r.top+r.height/2}px`;l.appendChild(e);
  e.animate([{transform:'translate(-50%,-50%) scale(1)',opacity:1},{transform:`translate(${(Math.random()-.5)*44-50}%,${(Math.random()-.5)*44-50}%) scale(0)`,opacity:0}],{duration:600+Math.random()*300,fill:'forwards'}).onfinish=()=>e.remove()}}
 function somBtn(){const b=$('somBtn');if(!b)return;b.innerHTML=SOM?'<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>':'<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4zM17 9l5 6M22 9l-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';b.setAttribute('aria-label',SOM?'Desligar som':'Ligar som')}
@@ -498,7 +501,7 @@ function beep(){alarm()}
 function startT(root){const el=root.querySelector('.tm');if(!el)return;stopT();ac();let s=+el.dataset.s;el.textContent=fmt(s);el.classList.add('run');wake(true);
   const btn=root.querySelector('[data-a="timer"]');if(btn)btn.textContent='Reiniciar';
   tmr=setInterval(()=>{s--;el.textContent=fmt(Math.max(s,0));el.classList.toggle('last',s<=3&&s>0);if(s<=3&&s>0){tick();vib(60)}if(s<=0){stopT();el.classList.remove('run','last');el.textContent='Tempo!';alarm();wake(false)}},1000)}
-const doRow=(s,skip=true)=>`<div class="row">${skip?'<button class="ghost" data-a="skip">Pular</button>':''}${s?'<button data-a="timer">Iniciar</button>':''}<button data-a="done">Feito +1</button></div>`;
+const doRow=(s,skip=true)=>`<div class="row">${skip?'<button class="ghost" data-a="skip">Pular −1</button>':''}${s?'<button data-a="timer">Iniciar</button>':''}<button data-a="done">Feito +1</button></div>`;
 function prendaHTML(L){return `<div class="pr"><small>PRENDA PARA ${esc(me().n).toUpperCase()}</small>${fill(draw1('pr'+L,PR[L]))}</div>`}
 
 function cell(){
@@ -564,12 +567,12 @@ const STAR='<path d="M12 2l2.2 6.3L21 9.5l-5.3 4.1L17.6 21 12 17.2 6.4 21l1.9-7.
 const durR=s=>s<60?s+'s':s===60?'1 min':s===90?'1min30':(s/60)+' min';
 const durT=s=>s<60?s+' segundos':s===60?'1 minuto':s===90?'1 minuto e meio':(s/60)+' minutos';
 function dice(L,d,mode){
-  if(d===undefined)d=cur;mode=mode||'casa';const D=P[d],T=P[1-d];
+  if(d===undefined)d=cur;mode=mode||'casa';st.doer=d;const D=P[d],T=P[1-d];
   const lead=mode==='erro'?`${esc(D.n)} errou! O dado decide o que você faz em ${esc(T.n)}:`:mode==='premio'?`Prêmio de ${esc(T.n)}! O dado decide o que ${esc(D.n)} faz em você:`:`${esc(D.n)}, o dado decide o que você faz em ${esc(T.n)}:`;
   const G=T.g==='m'?'m':'f',gen=G==='m'?'o pênis':'a vagina',pt=x=>{x=x.replace('{gen}',gen);return G==='m'&&x==='o bumbum'?gen:x};
   const md=a=>MODOS[ORAL.includes(a)?'o':'h'][L];
   const p=pt(rnd(PARTS[L])),a=rnd(p===gen?ACTL[L].filter(x=>x!=='Mordisque'):ACTL[L]),m=rnd(md(a)),s=rnd(TIMESL[L]);
-  const row=mode==='casa'?doRow(s):`<div class="row"><button class="ghost" data-a="end">Pular</button><button data-a="timer">Iniciar</button><button data-a="end">Feito</button></div>`;
+  const row=mode==='casa'?doRow(s):`<div class="row"><button class="ghost" data-a="skip">Pular −1</button><button data-a="timer">Iniciar</button><button data-a="end">Feito</button></div>`;
   open(`${top('B',L)}<div class="bd"><p class="lead">${lead}</p>
   <div class="dz2"><div class="body" id="body">${bodySVG('',gen,G)}</div><div class="rl">
    <div class="reel2"><span id="i1">${ic(AIC.Beije)}</span><div><small>Ação</small><b id="r1">…</b></div></div>
@@ -593,7 +596,8 @@ $('sheet').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
   if(a==='timer')startT(b.closest('.bd'));
   else if(a==='done'){me().f++;render();sfx.coin();coinFly(cur);close();nextTurn()}
-  else if(a==='skip'||a==='end'){close();nextTurn()}
+  else if(a==='skip'){const d=st.doer===undefined?cur:st.doer;if(P[d].f>0)P[d].f--;render();sfx.wrong();vib(120);minus(d);close();nextTurn()}
+  else if(a==='end'){close();nextTurn()}
   else if(a==='qans'){$('front').querySelector('.bd').innerHTML=`<p class="lead">${esc(ot().n)}, ${esc(me().n)} acertou?</p><p class="big">${fill(st.q)}</p><div class="row"><button class="ghost" data-a="qr" data-ok="0">Errou</button><button data-a="qr" data-ok="1">Acertou</button></div>`}
   else if(a==='qr')result(b.dataset.ok==='1');
   else if(a==='g'){const m=st.m,ok=b.dataset.g===m[0];result(ok,`<p class="exp"><b>${m[0]==='m'?'É mito.':'É verdade.'}</b> ${esc(m[2])}</p><p class="src">Fonte: ${esc(m[3])}</p>`)}
@@ -647,10 +651,10 @@ function finish(){
 function endPick(i){
   const e=st.end,bd=$('endBd');
   if(i>=0)picks.push(PREMIOS[i]);
-  const who=e.tie?P[picks.length]:P[e.w];
   if(picks.length>=(e.tie?2:1)){
-    bd.innerHTML=(e.tie?P.map((p,j)=>`<p class="lead">Prêmio de ${esc(p.n)}:</p><p class="big" style="font-size:21px">${esc(picks[j])}</p>`).join(''):`<p class="lead">${esc(P[e.w].n)} escolheu:</p><p class="big">${esc(picks[0])}</p>`)+`<p class="lead">A noite é de vocês.</p><div class="row"><button data-a="again">Jogar de novo</button></div>`;return}
-  bd.innerHTML=`<p class="res">${e.tie?'Empate!':esc(P[e.w].n)+' venceu!'}</p><p class="lead">${esc(who.n)}, escolha seu prêmio:</p><div class="opts">${PREMIOS.map((x,k)=>`<button data-a="prize" data-i="${k}">${esc(x)}</button>`).join('')}</div>`;
+    bd.innerHTML=(e.tie?P.map((p,j)=>`<p class="lead">${esc(P[1-j].n)} faz para ${esc(p.n)}:</p><p class="big" style="font-size:21px">${esc(picks[j])}</p>`).join(''):`<p class="lead">${esc(P[1-e.w].n)} tem que fazer para ${esc(P[e.w].n)}:</p><p class="big">${esc(picks[0])}</p>`)+`<p class="lead">Sem pular essa. A noite é de vocês.</p><div class="row"><button data-a="again">Jogar de novo</button></div>`;return}
+  const who=e.tie?P[picks.length]:P[e.w],los=e.tie?P[1-picks.length]:P[1-e.w];
+  bd.innerHTML=`<p class="res">${e.tie?'Empate!':esc(P[e.w].n)+' venceu!'}</p><p class="lead">${e.tie?'Cada um escolhe o que o outro vai fazer. ':`${esc(los.n)} perdeu e vai fazer o que ${esc(who.n)} quiser. `}${esc(who.n)}, escolha:</p><div class="opts">${PREMIOS.map((x,k)=>`<button data-a="prize" data-i="${k}">${esc(x)}</button>`).join('')}</div>`;
 }
 
 $('rollBtn').onclick=roll;
