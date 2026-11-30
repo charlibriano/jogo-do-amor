@@ -225,6 +225,7 @@ svg.path{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 #rollBtn:not(:disabled){animation:glow 2s ease-in-out infinite}
 .cl.n{animation:nglow 1.8s ease-in-out infinite}
 @keyframes nglow{50%{box-shadow:0 0 0 2px #f4c46a,0 0 28px rgba(244,196,106,.75);transform:translateY(-3px)}}
+.tpz{background:rgba(20,184,166,.14);border:1px solid rgba(20,184,166,.45);border-radius:14px;padding:9px 12px}.tpz p{margin:0}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -280,11 +281,12 @@ const IC={
  Q:'<svg viewBox="0 0 24 24"><path d="M12 21s-7-4.6-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6C19 16.4 12 21 12 21z"/></svg>',
  M:'<svg viewBox="0 0 24 24"><path d="M2 5.5C5 4.3 8.5 4.4 11 6.3V20c-2.5-1.8-6-1.9-9-.8zM22 5.5c-3-1.2-6.5-1.1-9 .8V20c2.5-1.8 6-1.9 9-.8z"/></svg>',
  B:'<svg viewBox="0 0 24 24"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm2.5 3a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm9 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zM12 10.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zM7.5 15a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm9 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z" fill-rule="evenodd"/></svg>',
+ T:'<svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-4 12.7V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.3A7 7 0 0 0 12 2zM9 20h6v1.2a.8.8 0 0 1-.8.8H9.8a.8.8 0 0 1-.8-.8z"/></svg>',
  C:'<svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7-6.3-3.6L5.7 21l1.5-7L2 9.3l7-.8z"/></svg>',
  A:'<svg viewBox="0 0 24 24"><path d="M12 3l8 8h-5v10H9V11H4z"/></svg>',
  V:'<svg viewBox="0 0 24 24"><path d="M12 21l-8-8h5V3h6v10h5z"/></svg>'
 };
-const TN={D:'Desafio',Q:'Quiz do casal',M:'Mito ou verdade',B:'Dado do corpo',C:'Coringa',A:'Avance 2',V:'Volte 2'};
+const TN={T:'Dica',D:'Desafio',Q:'Quiz do casal',M:'Mito ou verdade',B:'Dado do corpo',C:'Coringa',A:'Avance 2',V:'Volte 2'};
 const LV=[{n:'Provocação',c:'var(--l1)'},{n:'Toque',c:'var(--l2)'},{n:'Sedução',c:'var(--l3)'},{n:'Fogo',c:'var(--l4)'}];
 
 const DES=[
@@ -305,23 +307,23 @@ const MV=[
   ['m','Casal feliz transa quase todo dia.','A felicidade sobe até cerca de uma vez por semana e depois para de subir.','Muise et al., 2016'],
   ['m','Se ela não sente vontade antes, é porque não está atraída.','Em muitas mulheres o desejo aparece depois que o toque começa.','Basson, J. Sex & Marital Therapy, 2000'],
   ['v','A maioria das mulheres já fingiu orgasmo.','67% das mulheres e 28% dos homens disseram que já fingiram.','Muehlenhard e Shippee, 2010'],
-  ['m','Na Bíblia, sexo é só para ter filhos.','Provérbios 5 e Cantares celebram o prazer do casal sem falar de filhos.','Pv 5:18-19; Cântico dos Cânticos']],
+  ['m','Na Bíblia, sexo é só para ter filhos.','Provérbios 5 e Cantares celebram o prazer do casal sem falar de filhos.','Pv 5:18-19; Cântico dos Cânticos'],['v','A vagina é mais limpa que a boca.','A vagina se limpa sozinha e, saudável, tem poucas espécies de bactérias, quase só lactobacilos protetores. Na boca vivem mais de 700 espécies.','Office on Women’s Health (EUA); Kort et al., Microbiome, 2014'],['v','Um beijo de língua de 10 segundos passa cerca de 80 milhões de bactérias.','E casais que se beijam umas 9 vezes por dia ficam com as bactérias da saliva parecidas.','Kort et al., Microbiome, 2014'],['m','O tamanho do pé indica o tamanho do pênis.','Dois urologistas mediram 104 homens e não acharam relação nenhuma.','Shah e Christopher, BJU International, 2002'],['m','Uma transa queima tantas calorias quanto uma corrida.','Em casais jovens, a média foi de uns 85 kcal em 25 minutos, cerca de um terço de 30 minutos de esteira.','Frappier et al., PLoS One, 2013']],
  [['m','A penetração sozinha basta para a maioria das mulheres.','Só 18% chegam ao orgasmo só com penetração; o clitóris faz a diferença.','Herbenick et al., 2018'],
   ['v','O clitóris tem mais de 10 mil fibras nervosas.','Cerca de 10.281, na primeira contagem feita em humanos.','Uloko et al., J. Sexual Medicine, 2023'],
   ['m','Se está lubrificada, é porque está com vontade.','Nas mulheres, o corpo e a vontade nem sempre andam juntos. Pergunte.','Chivers et al., 2010'],
   ['v','Beijo de língua aumenta a chance do orgasmo dela.','Beijo, mão e boca andam junto com mais orgasmo feminino.','Frederick et al., 2018'],
   ['v','Exercício de Kegel pode melhorar o sexo para ela.','O treino do assoalho pélvico melhorou a função sexual em estudos clínicos.','Am. J. Obstet. Gynecol., 2024'],
-  ['m','Dor na relação é normal.','É comum, mas não é normal: dor que se repete pede ginecologista.','ACOG']],
+  ['m','Dor na relação é normal.','É comum, mas não é normal: dor que se repete pede ginecologista.','ACOG'],['m','A mulher precisa de ducha íntima para limpar a vagina por dentro.','A vagina se limpa sozinha. A ducha desequilibra as bactérias boas e aumenta o risco de infecção; basta lavar a parte de fora.','Office on Women’s Health (EUA)'],['m','O pênis tem um osso.','Muitos mamíferos têm, mas o ser humano não tem osso no pênis.','Scientific American'],['v','O clitóris e o pênis se formam do mesmo tecido no bebê.','Os dois começam como a mesma estrutura no embrião; os hormônios decidem se vira pênis ou clitóris.','Baskin et al., Differentiation, 2018'],['v','Ter ereção dormindo é sinal de saúde.','Homens saudáveis têm de 3 a 5 ereções por noite, na fase dos sonhos (sono REM).','Curr Neurol Neurosci Rep, 2004']],
  [['m','Homem bom de cama aguenta meia hora de penetração.','O tempo mediano medido com cronômetro foi de 5,4 minutos.','Waldinger et al., 2005'],
   ['m','Usar lubrificante é sinal de problema.','A falta de lubrificação causa dor, e o lubrificante resolve muitas vezes.','Mayo Clinic'],
   ['v','É normal ela precisar de toque no clitóris durante a penetração.','Mais de um terço das mulheres precisa disso para chegar lá.','Herbenick et al., 2018'],
   ['m','O orgasmo dela é responsabilidade só dele.','Quem pede o que quer chega mais lá: o prazer é construído pelos dois.','Frederick et al., 2018'],
-  ['m','Se o desejo diminuiu, o amor acabou.','Em relações longas o desejo costuma vir depois do toque, não antes.','Basson, CMAJ, 2005']],
+  ['m','Se o desejo diminuiu, o amor acabou.','Em relações longas o desejo costuma vir depois do toque, não antes.','Basson, CMAJ, 2005'],['m','O ponto G é um órgão comprovado pela ciência.','Revisões de dezenas de estudos não acharam uma estrutura própria. Muitas sentem prazer ali, mas não é um botão igual para todas.','Kilchevsky et al., J Sex Med, 2012'],['v','Sexo durante a menstruação é seguro.','Não há evidência de que faça mal, e o orgasmo pode até aliviar a cólica.','SMSNA (Sociedade de Medicina Sexual da América do Norte)'],['v','Exercício de Kegel também ajuda o homem.','Num estudo, 40% dos homens com dificuldade de ereção voltaram ao normal após 6 meses de exercícios do assoalho pélvico.','Dorey et al., Br J Gen Pract, 2004']],
  [['v','Mulheres que pedem o que querem têm mais orgasmos.','Pedir, elogiar e conversar andam junto com mais orgasmo.','Frederick et al., 2018'],
   ['v','Sexo oral está entre o que mais ajuda no orgasmo dela.','Receber sexo oral foi uma das práticas mais ligadas ao orgasmo feminino.','Frederick et al., 2018'],
   ['v','A Bíblia chama a cama do casal de sem mácula.','O leito do casal tem lugar de honra.','Hebreus 13:4'],
   ['m','Depois do orgasmo dele, acabou.','95% deles chegam lá, mas só 65% delas. Não parem nele.','Frederick et al., 2018'],
-  ['v','O tempo certo da relação é o que satisfaz os dois.','Não existe tempo ideal fixo: o certo é o que deixa os dois satisfeitos.','Instituto Kinsey']]
+  ['v','O tempo certo da relação é o que satisfaz os dois.','Não existe tempo ideal fixo: o certo é o que deixa os dois satisfeitos.','Instituto Kinsey'],['v','A maioria das mulheres é capaz de ter orgasmos múltiplos.','A capacidade existe na maioria, mas só cerca de 15% têm de fato.','ISSM (Sociedade Internacional de Medicina Sexual)'],['v','Depois do orgasmo, o homem precisa de um tempo para recomeçar.','É o período refratário: pode durar de poucos minutos a um dia inteiro.','ISSM (Sociedade Internacional de Medicina Sexual)'],['v','Transar antes de dormir pode melhorar o sono.','Numa pesquisa com 778 adultos, sexo com orgasmo foi ligado a pegar no sono mais rápido e dormir melhor.','Lastella et al., Frontiers in Public Health, 2019'],['v','Orgasmo pode aliviar a enxaqueca.','Entre quem transou durante uma crise, 60% sentiu melhora, mas um terço piorou.','Hambach et al., Cephalalgia, 2013']]
 ];
 const PR=[
  ['Dê um beijo de língua em {p} por 30 segundos, sem parar.','Passe as mãos pelo corpo de {p}, por cima da roupa, por 30 segundos.','Sente no colo de {p} e beije por 30 segundos.','Diga no ouvido de {p}, sem rodeios, o que você quer na cama hoje.','Conte a {p} qual parte do corpo dele(a) mais te dá vontade.','Dê mordidinhas no pescoço e na orelha de {p} por 20 segundos.'],
@@ -329,12 +331,26 @@ const PR=[
  ['Tire a sua roupa de baixo, devagar, olhando para {p}.','Fique só de roupa íntima até o fim do jogo.','Toque {p} intimamente do jeito que ele(a) pedir, por 1 minuto.','Deixe {p} te tocar intimamente por 1 minuto, sem se mexer.','Faça uma massagem íntima em {p} com lubrificante por 1 minuto.','Provoque {p} só com a boca, sem as mãos, por 30 segundos.'],
  ['Fique sem roupa até o fim do jogo.','{p} escolhe a posição de hoje e você topa.','Por 2 minutos, dê prazer a {p} do jeito que ele(a) mandar.','Sexo oral em {p} por 1 minuto, se os dois toparam. Se não, mãos.','Olhos vendados: {p} decide o que fazer com o seu corpo por 2 minutos.','Leve {p} quase até o limite e pare. Faça isso 2 vezes.']
 ];
+const DICAS=[
+ [{g:'a',h:'Toque sem objetivo',e:'Na técnica do foco sensorial, criada por Masters e Johnson, quem toca presta atenção só na sensação da pele, sem buscar excitação ou orgasmo. Tira a pressão e aumenta a conexão.',f:'Masters e Johnson; Cornell Health',t:'{p} deita. Toque o corpo dele(a) inteiro, menos as partes íntimas, só sentindo textura e temperatura.',s:120},
+  {g:'a',h:'Mão sobre mão',e:'Quem recebe coloca a mão sobre a de quem toca e mostra o ritmo e a pressão que gosta. É o jeito mais rápido de aprender o corpo do outro.',f:'Masters e Johnson (foco sensorial)',t:'{p} põe a mão sobre a sua e guia o seu toque pelo corpo dele(a).',s:60},
+  {g:'f',h:'Dê tempo para esquentar',e:'A maioria das mulheres diz que ter tempo para a excitação crescer deixa o orgasmo melhor.',f:'Herbenick et al., J Sex Marital Ther, 2018',t:'Só beijos e carícias em {p}, sem tirar nenhuma roupa.',s:120}],
+ [{g:'f',h:'Pressão leve a média',e:'A maioria das mulheres prefere toque leve a médio na região íntima; só cerca de 11% preferem pressão firme.',f:'Herbenick et al., J Sex Marital Ther, 2018',t:'Toque {p} por cima da roupa íntima com pressão leve e pergunte: mais leve, igual ou mais forte?',s:60},
+  {g:'f',h:'Para cima e para baixo',e:'Dois terços das mulheres preferem movimentos para cima e para baixo no clitóris, e cerca de metade gosta de movimentos circulares.',f:'Herbenick et al., J Sex Marital Ther, 2018',t:'Teste os dois movimentos em {p}, por cima da roupa íntima, e ela escolhe o preferido.',s:60},
+  {g:'a',h:'Pergunte, não adivinhe',e:'Casais que conversam sobre sexo têm mais desejo e mais orgasmo, e o efeito é ainda maior entre casados.',f:'Mallory et al., J Sex Research, 2019',t:'Pergunte a {p}: "onde você mais quer que eu toque agora?" e faça.',s:60}],
+ [{g:'f',h:'Toque junto (pairing)',e:'Cerca de 70% das mulheres têm mais prazer ou mais orgasmo quando o clitóris é estimulado ao mesmo tempo que a penetração, pelos dedos dele ou dela.',f:'Hensel et al., PLoS One, 2021',t:'Peça a {p} que mostre, com a própria mão, como gosta de ser tocada no clitóris.',s:60},
+  {g:'f',h:'Balanço (rocking)',e:'Cerca de 76% das mulheres gostam quando, em vez de entrar e sair, o homem fica todo dentro e balança o quadril, roçando a base no clitóris.',f:'Hensel et al., PLoS One, 2021',t:'Em pé, abrace {p} bem colado e balancem o quadril juntos, devagar.',s:45},
+  {g:'m',h:'Pare e recomece',e:'Na técnica pare-e-recomece, ele é estimulado até sentir que está perto, para, espera a sensação passar e recomeça. Ajuda o homem a durar mais.',f:'Semans, 1956; Doğan e Keçe, PLoS One, 2023',t:'Estimule {p} com a mão. Quando ele disser "para", pare até passar e recomece. Duas vezes.',s:0}],
+ [{g:'f',h:'Na entrada (shallowing)',e:'Cerca de 84% das mulheres gostam de estímulo logo na entrada da vagina, nem por fora nem fundo, com dedo, língua ou a ponta do pênis.',f:'Hensel et al., PLoS One, 2021',t:'Provoque {p} só na entrada, sem ir fundo.',s:60},
+  {g:'f',h:'O ângulo certo (angling)',e:'Cerca de 88% das mulheres ajustam o quadril durante a penetração, girando, levantando ou abaixando, para mudar onde roça.',f:'Hensel et al., PLoS One, 2021',t:'Ponha um travesseiro sob o quadril de {p} e deixe ela procurar o ângulo que mais gosta.',s:0},
+  {g:'a',h:'Diga na hora',e:'Quem pede o que quer na cama tem mais orgasmos. Falar durante o sexo guia o outro na hora certa.',f:'Frederick et al., Arch Sex Behav, 2018',t:'Por 2 minutos, {p} só pode dizer "mais", "menos" ou "aí", e você obedece.',s:120}]
+];
 const PREMIOS=['Sexo oral em mim, se os dois toparam','Strip-tease só para mim, do jeito que eu pedir','Me dar prazer só com as mãos até eu mandar parar','Ficar de olhos vendados e me deixar fazer o que eu quiser','Transar na posição que eu escolher','Me levar quase ao limite e parar, três vezes, antes de deixar eu chegar lá','Banho juntos, e você me ensaboa inteiro(a)','O que eu quiser (digo na hora)'];
 const ACT=['Beije','Massageie','Acaricie','Sopre','Mordisque','Lamba'];
 const PARTS=[['o pescoço','a orelha','a boca','a nuca','a barriga','as costas'],['o peito','as coxas','a barriga','o pescoço','as costas','o bumbum'],['o peito','o bumbum','a lombar','{gen}','o pescoço'],['{gen}','o peito','o bumbum','{gen}','onde ele(a) escolher']];
 const TIMES=[15,20,30,45,60];
 
-const PAT=[['DBQMBDA','BQDBMBD','DBMQBDV'],['BQBDMBV','DBQMBDB','BMDBQBA'],['DBQBMBC','BDMBQBD','QBDBMCB'],['BQBDBMC','DBMBQBD','BQDBMBV']];
+const PAT=[['MBTMBDM','BMDMBMA','MBMTBDM'],['BMTMBMV','MBDMBQM','MBMBTMA'],['MBTMBMC','BMDMBQM','MBMTBMC'],['BMTMBMC','MBDMBQM','MBMBTMV']];
 let PER=14,N=58,TY='';
 function setLen(per){PER=per;N=4*per+2;TY=PAT.map(p=>{let t='';for(let k=0;k<per/7;k++)t+=p[k%3];return t}).join('')}
 setLen(14);
@@ -384,7 +400,7 @@ function intro(){
 
 /* ===== tela de jogo: câmera que segue ===== */
 const SLOTS=[[.17,.86,66],[.46,.75,76],[.78,.6,88],[.6,.42,70],[.36,.33,58],[.7,.2,46]];
-const SHORT={D:'Desafio',Q:'Quiz',M:'Mito',B:'Dado',C:'Coringa',A:'Avance 2',V:'Volte 2'};
+const SHORT={T:'Dica',D:'Desafio',Q:'Quiz',M:'Mito',B:'Dado',C:'Coringa',A:'Avance 2',V:'Volte 2'};
 const PHBG=[['#b33a6e','#6e1640'],['#e0324f','#9a1434'],['#ef3d3d','#a3182a'],['#ff6a2a','#b02a16']];
 const GEMC=['#c33363','#d2335a','#e0364a','#f2552e'];
 const BEDI='<svg viewBox="0 0 24 24"><path d="M12 13.5S5.5 9.6 5.5 6a3.2 3.2 0 0 1 6.5-1 3.2 3.2 0 0 1 6.5 1c0 3.6-6.5 7.5-6.5 7.5zM2 14h20v5h-2v-2H4v2H2z"/></svg>';
@@ -398,7 +414,7 @@ function bgLayer(){if(bgDone)return;bgDone=true;const d=document.createElement('
 const crv=p=>{let d=`M${p[0][0]} ${p[0][1]}`;for(let i=0;i<p.length-1;i++){const a=p[Math.max(0,i-1)],b=p[i],c=p[i+1],e=p[Math.min(p.length-1,i+2)];d+=`C${(b[0]+(c[0]-a[0])/6).toFixed(1)} ${(b[1]+(c[1]-a[1])/6).toFixed(1)} ${(c[0]-(e[0]-b[0])/6).toFixed(1)} ${(c[1]-(e[1]-b[1])/6).toFixed(1)} ${c[0]} ${c[1]}`}return d};
 /* ===== mapa-ilha estilo Mario Party ===== */
 const MP=[[70,540],[125,562],[180,548],[235,562],[290,548],[345,562],[400,542],[440,500],[420,450],[368,430],[316,442],[264,428],[212,440],[160,426],[108,408],[80,360],[110,316],[160,300],[212,312],[264,296],[316,306],[368,290],[420,262],[436,212],[398,172],[346,184],[294,168],[242,180],[190,162],[132,118]];
-const TCOL={D:'#e53950',Q:'#ff5f9e',M:'#3b82f6',B:'#8b5cf6',C:'#f4b63f',A:'#22b45e',V:'#64748b'};
+const TCOL={T:'#14b8a6',D:'#e53950',Q:'#ff5f9e',M:'#3b82f6',B:'#8b5cf6',C:'#f4b63f',A:'#22b45e',V:'#64748b'};
 let MAPSVG='';
 function buildMap(){
   let s=3;const R=()=>(s=s*16807%2147483647)/2147483647;
@@ -514,7 +530,9 @@ function prendaHTML(L){return `<div class="pr"><small>PRENDA PARA ${esc(me().n).
 
 function cell(){
   const L=lvOf(me().pos),t=tyOf(me().pos);st={t,L};
-  if(t==='D'){const[d,s]=draw1('d'+L,DES[L]);open(`${top('D',L)}<div class="bd"><p class="lead">${esc(me().n)}, para ${esc(ot().n)}:</p><p class="big">${fill(d)}</p>${timerBox(s)}${doRow(s)}</div>`)}
+  if(t==='T'){const g=ot().g==='m'?'m':'f',pool=DICAS[L].filter(x=>x.g==='a'||x.g===g),d=draw1('t'+L+g,pool);
+    open(`${top('T',L)}<div class="bd"><p class="lead">Dica para ${esc(me().n)}</p><p class="big" style="font-size:23px">${esc(d.h)}</p><p class="exp">${esc(d.e)}</p><p class="src">Fonte: ${esc(d.f)}</p><div class="tpz"><p class="lead" style="font-size:13px">Pratique agora, em ${esc(ot().n)}:</p><p class="exp" style="font-weight:700;font-size:16px">${fill(d.t)}</p></div>${timerBox(d.s)}${doRow(d.s)}</div>`)}
+  else if(t==='D'){const[d,s]=draw1('d'+L,DES[L]);open(`${top('D',L)}<div class="bd"><p class="lead">${esc(me().n)}, para ${esc(ot().n)}:</p><p class="big">${fill(d)}</p>${timerBox(s)}${doRow(s)}</div>`)}
   else if(t==='Q'){st.q=draw1('q'+L,QZ[L]);open(`${top('Q',L)}<div class="bd"><p class="lead">${esc(me().n)}, responda em voz alta:</p><p class="big">${fill(st.q)}</p><div class="row"><button data-a="qans">Respondi</button></div></div>`)}
   else if(t==='M'){st.m=draw1('m'+L,MV[L]);open(`${top('M',L)}<div class="bd"><p class="lead">${esc(me().n)}, é mito ou verdade?</p><p class="big">${esc(st.m[1])}</p><div class="row"><button class="ghost" data-a="g" data-g="m">Mito</button><button class="ghost" data-a="g" data-g="v">Verdade</button></div></div>`)}
   else if(t==='B'){dice(L)}
@@ -592,7 +610,7 @@ function dice(L,d,mode){
    if(++k>14){clearInterval(sp);$('i1').innerHTML=ic(AIC[a]);$('r1').textContent=a;$('r2').textContent=p;$('r4').textContent=m;$('r3').textContent=durR(s);$('body').innerHTML=bodySVG(p,gen,G);$('body').classList.add('lit');
     $('bTxt').textContent=p==='onde ele(a) escolher'?`${a} ${T.n} onde ${G==='m'?'ele':'ela'} escolher, ${m}, por ${durT(s)}.`:`${a} ${p} de ${T.n} ${m} por ${durT(s)}.`;$('bTxt').style.visibility='visible';$('bRow').style.visibility='visible'}},90);
 }
-const ARTS={D:[['D',50,6,3.2,0,1],['D',20,42,1.6,-15,.55],['D',98,46,1.3,14,.45]],Q:[['Q',26,16,2.6,-12,.85],['Q',58,22,2.6,10,1],['C',102,6,1,0,.5]],
+const ARTS={T:[['T',46,4,3.2,0,1],['C',12,52,.9,0,.5],['C',104,48,1,0,.5]],D:[['D',50,6,3.2,0,1],['D',20,42,1.6,-15,.55],['D',98,46,1.3,14,.45]],Q:[['Q',26,16,2.6,-12,.85],['Q',58,22,2.6,10,1],['C',102,6,1,0,.5]],
  M:[['M',38,10,3.1,0,1],['C',104,4,1,0,.6],['C',16,56,.8,0,.5]],B:[['B',24,20,2.5,-14,.85],['B',64,10,2.6,12,1]],
  C:[['C',40,4,3.3,0,1],['C',10,50,1,0,.55],['C',104,48,1.1,0,.55]],A:[['A',44,6,3.2,0,1],['C',104,50,.9,0,.5]],V:[['V',44,6,3.2,0,1],['C',10,50,.9,0,.5]]};
 const art=t=>`<svg class="art" viewBox="0 0 130 90">${(ARTS[t]||ARTS.C).map(([k,x,y,s,r,o])=>`<g transform="translate(${x} ${y}) scale(${s}) rotate(${r} 12 12)" opacity="${o}">${IC[k].replace(/^<svg[^>]*>|<\/svg>$/g,'')}</g>`).join('')}</svg>`;
