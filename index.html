@@ -225,10 +225,24 @@ svg.path{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 #rollBtn:not(:disabled){animation:glow 2s ease-in-out infinite}
 .cl.n{animation:nglow 1.8s ease-in-out infinite}
 @keyframes nglow{50%{box-shadow:0 0 0 2px #f4c46a,0 0 28px rgba(244,196,106,.75);transform:translateY(-3px)}}
+.btp{margin:-4px 0 0;font-size:13px;line-height:1.35;background:rgba(20,184,166,.14);border:1px solid rgba(20,184,166,.45);border-radius:12px;padding:7px 10px}.btp b{color:#5eead4}.btp i{display:block;font-size:11px;color:var(--mut)}
 .tpz{background:rgba(20,184,166,.14);border:1px solid rgba(20,184,166,.45);border-radius:14px;padding:9px 12px}.tpz p{margin:0}
 .aula{background:linear-gradient(160deg,rgba(20,184,166,.18),rgba(20,184,166,.06));border:1px solid rgba(20,184,166,.5);border-radius:16px;padding:11px 13px;display:flex;flex-direction:column;gap:5px}
 .aula small{font-size:11px;font-weight:900;letter-spacing:1.5px;color:#5eead4}.aula b{font:400 21px/1.15 Marcellus,serif}.aula p{margin:0;font-size:14.5px;line-height:1.4}.aula .src{font-size:12px}
 .an{background:rgba(255,255,255,.08);border-radius:10px;padding:7px 9px;font-size:14px;font-weight:700}.an span{color:#5eead4}
+#wish{background:radial-gradient(120% 70% at 50% 0%,#7a1a36,#2a0912 70%);z-index:6;padding:0}
+.wb{width:min(420px,100%);height:100dvh;display:flex;flex-direction:column;gap:7px;padding:12px 14px 12px}
+.wh{display:flex;align-items:center;gap:8px}.wh .wt{flex:1}
+.wb.wc{justify-content:center;text-align:center;gap:14px}
+.wt{margin:0;font:400 23px/1.1 Marcellus,serif}.ws{margin:0;color:var(--mut);font-size:12.5px;font-weight:600}
+.wl{display:flex;flex-direction:column;gap:4px;flex:1;min-height:0;justify-content:center;overflow:auto}
+.wr{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.06);border-radius:11px;padding:2px 3px 2px 10px}
+.wr span{flex:1;font-weight:800;font-size:13px;line-height:1.15}
+.ws3 button{min-height:30px;padding:0 8px;font-size:12px}
+.ws3{padding:2px!important}
+.ws3 button.on[data-v="s"]{background:#22b45e;color:#fff}.ws3 button.on[data-v="n"]{background:#e53950;color:#fff}
+.wsk{min-height:32px;padding:0 12px;font-size:13px;background:rgba(255,255,255,.1);color:var(--ink);box-shadow:none}
+#wOk{min-height:48px;flex:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -273,6 +287,7 @@ svg.path{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
   </div>
 </div></div>
 
+<div class="ov" id="wish"></div>
 <div class="ov" id="sheet"><div class="c3"><div class="card" id="card"><div class="face front" id="front"></div><div class="face back" id="back"></div></div></div></div>
 
 <script>
@@ -337,21 +352,85 @@ const PR=[
 const DICAS=[
  [{g:'a',h:'Toque sem objetivo',e:'Na técnica do foco sensorial, criada por Masters e Johnson, quem toca presta atenção só na sensação da pele, sem buscar excitação ou orgasmo. Tira a pressão e aumenta a conexão.',f:'Masters e Johnson; Cornell Health',t:'{p} deita. Toque o corpo dele(a) inteiro, menos as partes íntimas, só sentindo textura e temperatura.',s:120},
   {g:'a',h:'Mão sobre mão',e:'Quem recebe coloca a mão sobre a de quem toca e mostra o ritmo e a pressão que gosta. É o jeito mais rápido de aprender o corpo do outro.',f:'Masters e Johnson (foco sensorial)',t:'{p} põe a mão sobre a sua e guia o seu toque pelo corpo dele(a).',s:60},
-  {g:'f',h:'Dê tempo para esquentar',e:'A maioria das mulheres diz que ter tempo para a excitação crescer deixa o orgasmo melhor.',f:'Herbenick et al., J Sex Marital Ther, 2018',t:'Só beijos e carícias em {p}, sem tirar nenhuma roupa.',s:120}],
+  {g:'f',h:'Dê tempo para esquentar',e:'A maioria das mulheres diz que ter tempo para a excitação crescer deixa o orgasmo melhor.',f:'Herbenick et al., J Sex Marital Ther, 2018',t:'Só beijos e carícias em {p}, sem tirar nenhuma roupa.',s:120},
+  {g:'a',h:'Beije mais vezes',e:'Casais casados orientados a se beijar mais durante 6 semanas ficaram menos estressados e mais satisfeitos com a relação do que os que não mudaram nada.',f:'Floyd et al., Western J Commun, 2009',t:'Beije {p} por 1 minuto, sem pressa e sem tocar em mais nada.',s:60},
+  {g:'a',h:'Devagar arrepia',e:'A pele tem fibras feitas para o carinho: elas respondem mais ao toque leve e lento, mais ou menos de 1 a 10 cm por segundo, e é esse o toque que as pessoas acham mais gostoso.',f:'Löken et al., Nature Neuroscience, 2009',t:'Passe a ponta dos dedos bem devagar pelo braço e pelas costas de {p}.',s:60},
+  {g:'a',h:'Nuca e orelha',e:'Num estudo com quase 800 pessoas, depois dos genitais, da boca e do peito, a nuca e as orelhas ficaram entre as áreas que mais excitam, para homens e mulheres.',f:'Turnbull et al., Cortex, 2014',t:'Beije e sopre de leve a nuca e a orelha de {p}.',s:45},
+  {g:'a',h:'Massagem que acalma',e:'Casais casados que trocaram massagens no pescoço e nos ombros 3 vezes por semana, por 4 semanas, tiveram mais ocitocina, o hormônio do vínculo, e menos sinais de estresse.',f:'Holt-Lunstad et al., Psychosom Med, 2008',t:'Massageie o pescoço e os ombros de {p}.',s:90}],
+ 
  [{g:'f',h:'Pressão leve a média',e:'A maioria das mulheres prefere toque leve a médio na região íntima; só cerca de 11% preferem pressão firme.',f:'Herbenick et al., J Sex Marital Ther, 2018',t:'Toque {p} por cima da roupa íntima com pressão leve e pergunte: mais leve, igual ou mais forte?',s:60},
   {g:'f',h:'Para cima e para baixo',e:'Dois terços das mulheres preferem movimentos para cima e para baixo no clitóris, e cerca de metade gosta de movimentos circulares.',f:'Herbenick et al., J Sex Marital Ther, 2018',t:'Teste os dois movimentos em {p}, por cima da roupa íntima, e ela escolhe o preferido.',s:60},
-  {g:'a',h:'Pergunte, não adivinhe',e:'Casais que conversam sobre sexo têm mais desejo e mais orgasmo, e o efeito é ainda maior entre casados.',f:'Mallory et al., J Sex Research, 2019',t:'Pergunte a {p}: "onde você mais quer que eu toque agora?" e faça.',s:60}],
+  {g:'a',h:'Pergunte, não adivinhe',e:'Casais que conversam sobre sexo têm mais desejo e mais orgasmo, e o efeito é ainda maior entre casados.',f:'Mallory et al., J Sex Research, 2019',t:'Pergunte a {p}: "onde você mais quer que eu toque agora?" e faça.',s:60},
+  {g:'f',h:'O seio liga o cérebro',e:'Num exame de ressonância, tocar o mamilo ativou na mulher a mesma área do cérebro que os genitais ativam. Em 82% das mulheres, esse toque aumenta a excitação.',f:'Komisaruk et al., J Sex Med, 2011; Levin e Meston, 2006',t:'Acaricie os seios de {p} bem devagar.',s:60},
+  {g:'m',h:'Ele também sente',e:'Cerca de metade dos homens diz que carinho nos mamilos aumenta a excitação, mas só 17% já pediram isso.',f:'Levin e Meston, J Sex Med, 2006',t:'Beije e acaricie o peito de {p} e pergunte se ele gosta.',s:45},
+  {g:'a',h:'Ele também quer preliminar',e:'Homens e mulheres querem quase o mesmo tempo de preliminares, uns 18 a 19 minutos, e os dois acham que fazem menos do que gostariam. Elas costumam achar que eles querem menos.',f:'Miller e Byers, J Sex Research, 2004',t:'Só carícias em {p}, sem pressa de passar para o próximo passo.',s:120},
+  {g:'a',h:'Fale de amor no meio',e:'Casais satisfeitos depois de anos juntos dizem "eu te amo" durante o sexo e mandam mensagens provocantes ao longo do dia.',f:'Frederick et al., J Sex Research, 2017',t:'Olhe nos olhos de {p} e elogie três partes do corpo que você mais deseja.',s:45}],
+ 
  [{g:'f',h:'Toque junto (pairing)',e:'Cerca de 70% das mulheres têm mais prazer ou mais orgasmo quando o clitóris é estimulado ao mesmo tempo que a penetração, pelos dedos dele ou dela.',f:'Hensel et al., PLoS One, 2021',t:'Peça a {p} que mostre, com a própria mão, como gosta de ser tocada no clitóris.',s:60},
   {g:'f',h:'Balanço (rocking)',e:'Cerca de 76% das mulheres gostam quando, em vez de entrar e sair, o homem fica todo dentro e balança o quadril, roçando a base no clitóris.',f:'Hensel et al., PLoS One, 2021',t:'Em pé, abrace {p} bem colado e balancem o quadril juntos, devagar.',s:45},
-  {g:'m',h:'Pare e recomece',e:'Na técnica pare-e-recomece, ele é estimulado até sentir que está perto, para, espera a sensação passar e recomeça. Ajuda o homem a durar mais.',f:'Semans, 1956; Doğan e Keçe, PLoS One, 2023',t:'Estimule {p} com a mão. Quando ele disser "para", pare até passar e recomece. Duas vezes.',s:0},
-  {g:'m',h:'Oral no seu ritmo',e:'Receio de fazer oral é comum. Combinar antes até onde ir ajuda muito, e tudo bem mudar de ideia no meio. Comece devagar e com carinho.',f:'WebMD',t:'Beije a barriga e as coxas de {p}, descendo só até onde você se sentir à vontade.',s:60},
-  {g:'m',h:'A mão é sua aliada',e:'Segurar o pênis pela base com a mão controla a profundidade e evita o engasgo. A boca pode cuidar só da ponta, que é a parte mais sensível.',f:'WebMD',t:'Segure {p} pela base e use a boca só na ponta, no seu ritmo.',s:45}],
+  {g:'m',k:'limite',h:'Pare e recomece',e:'Na técnica pare-e-recomece, ele é estimulado até sentir que está perto, para, espera a sensação passar e recomeça. Ajuda o homem a durar mais.',f:'Semans, 1956; Doğan e Keçe, PLoS One, 2023',t:'Estimule {p} com a mão. Quando ele disser "para", pare até passar e recomece. Duas vezes.',s:0},
+  {g:'m',k:'oral',h:'Oral no seu ritmo',e:'Receio de fazer oral é comum. Combinar antes até onde ir ajuda muito, e tudo bem mudar de ideia no meio. Comece devagar e com carinho.',f:'WebMD',t:'Beije a barriga e as coxas de {p}, descendo só até onde você se sentir à vontade.',s:60},
+  {g:'m',k:'oral',h:'A mão é sua aliada',e:'Segurar o pênis pela base com a mão controla a profundidade e evita o engasgo. A boca pode cuidar só da ponta, que é a parte mais sensível.',f:'WebMD',t:'Segure {p} pela base e use a boca só na ponta, no seu ritmo.',s:45},
+  {g:'a',k:'lub',h:'Lubrificante soma',e:'Num estudo com mais de 2 mil mulheres, o sexo com lubrificante foi avaliado como mais prazeroso e mais satisfatório do que sem.',f:'Herbenick et al., J Sex Med, 2011',t:'Passe lubrificante nas mãos e massageie o corpo de {p}.',s:60},
+  {g:'a',k:'posicao',h:'Novidade mantém o fogo',e:'Os casais mais satisfeitos depois de anos juntos são os que experimentam coisas novas, como uma posição diferente ou realizar uma fantasia.',f:'Frederick et al., J Sex Research, 2017',t:'Escolham juntos uma posição que vocês nunca fizeram e testem hoje.',s:0},
+  {g:'a',h:'Querer agradar',e:'Quem tem vontade de satisfazer o outro, sem cobrar troca, mantém o próprio desejo por mais tempo, e o parceiro fica mais satisfeito.',f:'Muise et al., Soc Psychol Personal Sci, 2013',t:'{p} pede uma carícia e você faz, sem pedir nada em troca.',s:60},
+  {g:'a',h:'Prepare o clima',e:'Casais satisfeitos preparam o ambiente com mais frequência: luz baixa, velas, música.',f:'Frederick et al., J Sex Research, 2017',t:'Deixe só uma luz baixa no quarto e beije {p} devagar.',s:60}],
+ 
  [{g:'f',h:'Na entrada (shallowing)',e:'Cerca de 84% das mulheres gostam de estímulo logo na entrada da vagina, nem por fora nem fundo, com dedo, língua ou a ponta do pênis.',f:'Hensel et al., PLoS One, 2021',t:'Provoque {p} só na entrada, sem ir fundo.',s:60},
   {g:'f',h:'O ângulo certo (angling)',e:'Cerca de 88% das mulheres ajustam o quadril durante a penetração, girando, levantando ou abaixando, para mudar onde roça.',f:'Hensel et al., PLoS One, 2021',t:'Ponha um travesseiro sob o quadril de {p} e deixe ela procurar o ângulo que mais gosta.',s:0},
   {g:'a',h:'Diga na hora',e:'Quem pede o que quer na cama tem mais orgasmos. Falar durante o sexo guia o outro na hora certa.',f:'Frederick et al., Arch Sex Behav, 2018',t:'Por 2 minutos, {p} só pode dizer "mais", "menos" ou "aí", e você obedece.',s:120},
-  {g:'m',h:'Combinem o final',e:'Decidir antes como termina deixa o oral mais tranquilo para quem faz: por exemplo, ele avisa antes de chegar lá e você escolhe se continua com a mão.',f:'WebMD',t:'Combine com {p} um sinal para ele avisar antes de chegar lá. Depois, beije onde você quiser.',s:30},
-  {g:'f',h:'Deixe ela no comando',e:'Quando ela faz oral, quem conduz é ela: profundidade, ritmo e pausas. Nunca empurre nem segure a cabeça dela; isso é o que mais gera receio.',f:'Educadores sexuais (Refinery29, Bustle)',t:'Deite com as mãos atrás da cabeça e deixe {p} conduzir tudo, do jeito dela.',s:60}]
+  {g:'m',k:'oral',h:'Combinem o final',e:'Decidir antes como termina deixa o oral mais tranquilo para quem faz: por exemplo, ele avisa antes de chegar lá e você escolhe se continua com a mão.',f:'WebMD',t:'Combine com {p} um sinal para ele avisar antes de chegar lá. Depois, beije onde você quiser.',s:30},
+  {g:'f',k:'oral',h:'Deixe ela no comando',e:'Quando ela faz oral, quem conduz é ela: profundidade, ritmo e pausas. Nunca empurre nem segure a cabeça dela; isso é o que mais gera receio.',f:'Educadores sexuais (Refinery29, Bustle)',t:'Deite com as mãos atrás da cabeça e deixe {p} conduzir tudo, do jeito dela.',s:60},
+  {g:'a',h:'O depois também conta',e:'Quanto mais tempo de carinho depois do sexo, abraço, beijo e conversa, maior a satisfação sexual e com a relação, e o efeito ainda aparecia 3 meses depois.',f:'Muise et al., Arch Sex Behav, 2014',t:'Abrace {p} de conchinha, só com carinho e palavras.',s:60},
+  {g:'a',k:'oral',h:'Oral para os dois',e:'Homens e mulheres sexualmente satisfeitos dão e recebem mais sexo oral.',f:'Frederick et al., J Sex Research, 2017',t:'Beije a barriga de {p} e desça devagar, só até onde você quiser.',s:60},
+  {g:'a',h:'Beijo de língua e riso',e:'Casais satisfeitos se beijam mais, de leve e de língua, e riem juntos durante o sexo.',f:'Frederick et al., J Sex Research, 2017',t:'Beijo de língua em {p} enquanto suas mãos passeiam pelo corpo.',s:60},
+  {g:'a',h:'Conte uma fantasia',e:'Realizar fantasias está entre o que diferencia os casais mais satisfeitos.',f:'Frederick et al., J Sex Research, 2017',t:'Sussurre no ouvido de {p} algo que você tem vontade de fazer hoje.',s:30}]
 ];
+/* ===== desejos secretos ===== */
+const WISH=[
+ {k:'gelo',n:'Gelo no corpo',L:1,rx:/gelo/i,a:['Pegue um cubo de gelo e passe devagar pelo corpo de {p}.',60]},
+ {k:'oleo',n:'Massagem com óleo',L:1,rx:/óleo/i,a:['Massagem com óleo em {p}, onde ele(a) pedir.',120]},
+ {k:'strip',n:'Strip-tease',L:1,rx:/strip/i,a:['Strip-tease para {p}, devagar, olhando nos olhos.',60]},
+ {k:'venda',n:'Olhos vendados',L:2,rx:/vend/i,a:['Vende os olhos de {p} e surpreenda com beijos e toques.',90]},
+ {k:'oral',n:'Sexo oral',L:2,rx:/sexo oral|\boral\b/i,a:['Sexo oral em {p}, no ritmo de quem faz.',60]},
+ {k:'lub',n:'Lubrificante',L:2,rx:/lubrificante/i,a:['Massagem íntima com lubrificante em {p}.',60]},
+ {k:'mando',n:'Um manda, o outro obedece',L:2,rx:/manda|obedec/i,a:['{p} manda e você obedece.',120]},
+ {k:'posicao',n:'Posição nova',L:2,rx:/posição/i,a:['{p} escolhe uma posição nova para hoje. Combinem qual com um beijo.',0]},
+ {k:'banho',n:'Banho juntos',L:0,rx:/banho|chuveiro/i,a:['A noite termina com banho juntos. Selem o combinado com um beijo de língua.',20]},
+ {k:'limite',n:'Chegar perto do limite e parar',L:3,rx:/limite/i,a:['Leve {p} quase até o limite e pare. Duas vezes.',0]}
+];
+let ANS=[{},{}],BLOCK=new Set(),MATCH=[],lastMatch=-9,turnN=0;
+const okT=(txt,k)=>{for(const w of WISH){if(!BLOCK.has(w.k))continue;if(k===w.k||w.rx.test(txt))return false}return true};
+const flt=(arr,f)=>{const r=arr.filter(f);return r.length?r:arr};
+function wishScreen(j){
+  const o=$('wish'),me=P[j],ot=P[1-j];
+  o.innerHTML=`<div class="wb"><div class="wh"><p class="wt">Desejos secretos de ${esc(me.n)}</p>${j===0?'<button class="wsk" id="wSkip">Pular</button>':''}</div><p class="ws">${esc(ot.n)}, não olhe! Sim dos dois vira surpresa; um Não tira o item do jogo.</p>
+  <div class="wl">${WISH.map((w,i)=>`<div class="wr"><span>${esc(w.n)}</span><div class="sx ws3" data-i="${i}">${['s','t','n'].map(v=>`<button data-v="${v}" class="${(ANS[j][w.k]||'t')===v?'on':''}">${{s:'Sim',t:'Talvez',n:'Não'}[v]}</button>`).join('')}</div></div>`).join('')}</div>
+  <button id="wOk">${j===0?'Pronto, passar para '+esc(ot.n):'Pronto, começar'}</button></div>`;
+  o.querySelectorAll('.ws3 button').forEach(b=>b.onclick=()=>{b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));ANS[j][WISH[+b.parentNode.dataset.i].k]=b.dataset.v});
+  WISH.forEach(w=>{if(!ANS[j][w.k])ANS[j][w.k]='t'});
+  $('wOk').onclick=()=>{if(j===0){o.innerHTML=`<div class="wb wc"><p class="wt">Passe o celular para ${esc(ot.n)}</p><p class="ws">Sem espiar as respostas!</p><button id="wGo">Sou ${esc(ot.n)}</button></div>`;$('wGo').onclick=()=>wishScreen(1)}else wishDone()};
+  if($('wSkip'))$('wSkip').onclick=()=>{ANS=[{},{}];wishDone(true)};
+  o.classList.add('show');
+}
+function calcWish(){BLOCK=new Set();MATCH=[];lastMatch=-9;turnN=0;WISH.forEach(w=>{const a=ANS[0][w.k],b=ANS[1][w.k];if(a==='n'||b==='n')BLOCK.add(w.k);else if(a==='s'&&b==='s')MATCH.push(w)});MATCH.sort(()=>Math.random()-.5)}
+function wishDone(skip){
+  if(skip){BLOCK=new Set();MATCH=[]}else calcWish();
+  const o=$('wish');
+  if(skip){o.classList.remove('show');aulaInicio();return}
+  o.innerHTML=`<div class="wb wc"><p class="wt">Tudo combinado!</p><p class="ws">${MATCH.length?`Vocês têm <b>${MATCH.length}</b> desejo${MATCH.length>1?'s':''} em comum. Eles vão aparecer de surpresa durante o jogo.`:'Nenhum desejo em comum desta vez, mas o jogo continua quente.'}${BLOCK.size?`<br><br>${BLOCK.size} ${BLOCK.size>1?'itens ficaram':'item ficou'} fora do jogo, sem dizer de quem foi o não.`:''}</p><button id="wGo">Começar o jogo</button></div>`;
+  $('wGo').onclick=()=>{o.classList.remove('show');aulaInicio()};
+}
+function tryMatch(){
+  const L=Math.max(0,lvOf(me().pos));if(!MATCH.length||turnN-lastMatch<3||Math.random()>.35)return false;
+  const i=MATCH.findIndex(w=>w.L<=L);if(i<0)return false;
+  const w=MATCH.splice(i,1)[0];lastMatch=turnN;st={t:'C',L,doer:cur,match:1};
+  setTimeout(()=>{sfx.win();hearts(24)},300);
+  const[a,s]=w.a;
+  open(`<div class="top" style="--c:linear-gradient(135deg,#f4c46a,#e0364a)"><div><b>Desejo em comum!</b><small>Vocês dois marcaram sim</small></div>${art('Q')}</div><div class="bd"><p class="big" style="font-size:26px">${esc(w.n)}</p><p class="lead">${esc(me().n)}, para ${esc(ot().n)}:</p><p class="exp" style="font-weight:700;font-size:17px">${fill(a)}</p>${timerBox(s)}<div class="row"><button class="ghost" data-a="skip">Pular −1</button>${s?'<button data-a="timer">Iniciar</button>':''}<button data-a="mdone">Feito +1 cada</button></div></div>`);
+  return true;
+}
+
 const AULAS=[
  {h:'O desejo vem depois do toque',e:'Em muitas mulheres, sobretudo em relações longas, a vontade não aparece antes: ela surge depois que o carinho começa. Por isso a pressa atrapalha e o toque sem objetivo ajuda.',f:'Basson, J Sex Marital Ther, 2000; Masters e Johnson',n:'Sem pressa: beijos e toques pelo corpo, sem tirar a roupa e sem ir direto às partes íntimas.'},
  {h:'Leve, e pergunte',e:'A maioria das mulheres prefere toque leve a médio na região íntima, e dois terços preferem movimentos para cima e para baixo. Mas cada corpo é um: a melhor técnica é perguntar.',f:'Herbenick et al., J Sex Marital Ther, 2018',n:'Toque por cima da roupa íntima e pergunte sempre: mais leve, igual ou mais forte?'},
@@ -366,7 +445,7 @@ const ACT=['Beije','Massageie','Acaricie','Sopre','Mordisque','Lamba'];
 const PARTS=[['o pescoço','a orelha','a boca','a nuca','a barriga','as costas'],['o peito','as coxas','a barriga','o pescoço','as costas','o bumbum'],['o peito','o bumbum','a lombar','{gen}','o pescoço'],['{gen}','o peito','o bumbum','{gen}','onde ele(a) escolher']];
 const TIMES=[15,20,30,45,60];
 
-const PAT=[['MBTMBDM','BMDMBMA','MBMTBDM'],['BMTMBMV','MBDMBQM','MBMBTMA'],['MBTMBMC','BMDMBQM','MBMTBMC'],['BMTMBMC','MBDMBQM','MBMBTMV']];
+const PAT=[['MBTMBDT','BMDTBMA','MBMTBDT'],['BMTMBTV','MBDTBQM','TBMBTMA'],['MBTMBTC','BMDTBQM','TBMTBMC'],['BMTMBTC','MBDTBQM','TBMBTMV']];
 let PER=14,N=58,TY='';
 function setLen(per){PER=per;N=4*per+2;TY=PAT.map(p=>{let t='';for(let k=0;k<per/7;k++)t+=p[k%3];return t}).join('')}
 setLen(14);
@@ -376,6 +455,7 @@ const tyOf=i=>i<=0||i>=N-1?'':TY[i-1];
 const rc=i=>{const r=Math.floor(i/COLS);return[r,r%2===0?i%COLS:COLS-1-i%COLS]};
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const decks={};
+const SEEN=new Set();
 const draw1=(key,arr)=>{if(!decks[key]||!decks[key].length)decks[key]=arr.slice().sort(()=>Math.random()-.5);return decks[key].pop()};
 
 let P=[{n:'',pos:0,f:0,ph:0,k:'A',col:'var(--a)'},{n:'',pos:0,f:0,ph:0,k:'B',col:'var(--b)'}],cur=0,busy=false,tmr=null,st={};
@@ -546,13 +626,13 @@ function prendaHTML(L){return `<div class="pr"><small>PRENDA PARA ${esc(me().n).
 
 function cell(){
   const L=lvOf(me().pos),t=tyOf(me().pos);st={t,L};
-  if(t==='T'){const g=ot().g==='m'?'m':'f',pool=DICAS[L].filter(x=>x.g==='a'||x.g===g),d=draw1('t'+L+g,pool);
+  if(t==='T'){const g=ot().g==='m'?'m':'f',pool=flt(DICAS[L].filter(x=>x.g==='a'||x.g===g),x=>okT(x.h+' '+x.e+' '+x.t,x.k)),un=pool.filter(x=>!SEEN.has(x.h)),d=rnd(un.length?un:pool);SEEN.add(d.h);
     open(`${top('T',L)}<div class="bd"><p class="lead">Dica para ${esc(me().n)}</p><p class="big" style="font-size:23px">${esc(d.h)}</p><p class="exp">${esc(d.e)}</p><p class="src">Fonte: ${esc(d.f)}</p><div class="tpz"><p class="lead" style="font-size:13px">Pratique agora, em ${esc(ot().n)}:</p><p class="exp" style="font-weight:700;font-size:16px">${fill(d.t)}</p></div>${timerBox(d.s)}${doRow(d.s)}</div>`)}
-  else if(t==='D'){const[d,s]=draw1('d'+L,DES[L]);open(`${top('D',L)}<div class="bd"><p class="lead">${esc(me().n)}, para ${esc(ot().n)}:</p><p class="big">${fill(d)}</p>${timerBox(s)}${doRow(s)}</div>`)}
+  else if(t==='D'){const[d,s]=draw1('d'+L+[...BLOCK].join(''),flt(DES[L],x=>okT(x[0])));open(`${top('D',L)}<div class="bd"><p class="lead">${esc(me().n)}, para ${esc(ot().n)}:</p><p class="big">${fill(d)}</p>${timerBox(s)}${doRow(s)}</div>`)}
   else if(t==='Q'){st.q=draw1('q'+L,QZ[L]);open(`${top('Q',L)}<div class="bd"><p class="lead">${esc(me().n)}, responda em voz alta:</p><p class="big">${fill(st.q)}</p><div class="row"><button data-a="qans">Respondi</button></div></div>`)}
   else if(t==='M'){st.m=draw1('m'+L,MV[L]);open(`${top('M',L)}<div class="bd"><p class="lead">${esc(me().n)}, é mito ou verdade?</p><p class="big">${esc(st.m[1])}</p><div class="row"><button class="ghost" data-a="g" data-g="m">Mito</button><button class="ghost" data-a="g" data-g="v">Verdade</button></div></div>`)}
   else if(t==='B'){dice(L)}
-  else if(t==='C'){st.o=[...PR[L]].sort(()=>Math.random()-.5).slice(0,3);open(`${top('C',L)}<div class="bd"><p class="lead">${esc(me().n)}, escolha o que ${esc(ot().n)} vai fazer em você:</p><div class="opts">${st.o.map((x,i)=>`<button data-a="pick" data-i="${i}">${esc(x.replaceAll('{p}',me().n))}</button>`).join('')}</div></div>`)}
+  else if(t==='C'){st.o=[...flt(PR[L],x=>okT(x))].sort(()=>Math.random()-.5).slice(0,3);open(`${top('C',L)}<div class="bd"><p class="lead">${esc(me().n)}, escolha o que ${esc(ot().n)} vai fazer em você:</p><div class="opts">${st.o.map((x,i)=>`<button data-a="pick" data-i="${i}">${esc(x.replaceAll('{p}',me().n))}</button>`).join('')}</div></div>`)}
   else if(t==='A'||t==='V'){open(`${top(t,L)}<div class="bd"><p class="big">${t==='A'?'Que sorte! Avance 2 casas.':'Ops! Volte 2 casas.'}</p><div class="row"><button data-a="move">Andar</button></div></div>`)}
   else nextTurn();
 }
@@ -608,12 +688,16 @@ const TIMESL=[[15,20,30],[20,30,45],[30,45,60],[45,60,90,120]];
 const STAR='<path d="M12 2l2.2 6.3L21 9.5l-5.3 4.1L17.6 21 12 17.2 6.4 21l1.9-7.4L3 9.5l6.8-1.2z"/>';
 const durR=s=>s<60?s+'s':s===60?'1 min':s===90?'1min30':(s/60)+' min';
 const durT=s=>s<60?s+' segundos':s===60?'1 minuto':s===90?'1 minuto e meio':(s/60)+' minutos';
+const BTIP={'o pescoço':['Pescoço e nuca estão entre as áreas que mais excitam, em homens e mulheres.','Turnbull et al., Cortex, 2014'],'a nuca':['A nuca fica entre as áreas mais excitantes do corpo, para os dois.','Turnbull et al., Cortex, 2014'],'a orelha':['As orelhas também estão entre as zonas que mais excitam.','Turnbull et al., Cortex, 2014'],'a boca':['Boca e lábios só perdem para os genitais entre as áreas que mais excitam.','Turnbull et al., Cortex, 2014'],
+ 'a barriga':['O carinho mais gostoso na pele é o lento: uns 1 a 10 cm por segundo.','Löken et al., Nat Neurosci, 2009'],'as costas':['Nas costas, vá devagar: a pele responde mais ao toque leve e lento.','Löken et al., Nat Neurosci, 2009'],'a lombar':['Toque lento e leve ativa as fibras do carinho na pele.','Löken et al., Nat Neurosci, 2009'],'as coxas':['As coxas estão entre as áreas que mais excitam, para os dois.','Turnbull et al., Cortex, 2014'],
+ 'o bumbum':['O bumbum aparece entre as zonas que mais excitam no mapa do corpo.','Nummenmaa et al., Arch Sex Behav, 2016'],'a vagina':['A maioria das mulheres prefere toque leve a médio. Comece suave.','Herbenick et al., J Sex Marital Ther, 2018'],'o pênis':['A cabeça é a parte mais sensível. Comece por ela, com calma.','WebMD'],
+ pf:['Em 82% das mulheres, carinho nos seios aumenta a excitação.','Levin e Meston, J Sex Med, 2006'],pm:['Cerca de metade dos homens fica mais excitada com carinho no peito.','Levin e Meston, J Sex Med, 2006'],esc:['Quem diz o que quer tem mais prazer: aponte e peça.','Frederick et al., Arch Sex Behav, 2018']};
 function dice(L,d,mode){
   if(d===undefined)d=cur;mode=mode||'casa';st.doer=d;const D=P[d],T=P[1-d];
   const lead=mode==='erro'?`${esc(D.n)} errou! O dado decide o que você faz em ${esc(T.n)}:`:mode==='premio'?`Prêmio de ${esc(T.n)}! O dado decide o que ${esc(D.n)} faz em você:`:`${esc(D.n)}, o dado decide o que você faz em ${esc(T.n)}:`;
   const G=T.g==='m'?'m':'f',gen=G==='m'?'o pênis':'a vagina',pt=x=>{x=x.replace('{gen}',gen);return G==='m'&&x==='o bumbum'?gen:x};
-  const md=a=>MODOS[ORAL.includes(a)?'o':'h'][L];
-  const p=pt(rnd(PARTS[L])),a=rnd(p===gen?ACTL[L].filter(x=>x!=='Mordisque'):ACTL[L]),m=rnd(md(a)),s=rnd(TIMESL[L]);
+  const md=a=>flt(MODOS[ORAL.includes(a)?'o':'h'][L],x=>okT(x));
+  const p=pt(rnd(PARTS[L])),a=rnd(p===gen?flt(ACTL[L].filter(x=>x!=='Mordisque'&&!(BLOCK.has('oral')&&(x==='Lamba'||x==='Beije'))),x=>1):ACTL[L]),m=rnd(md(a)),s=rnd(TIMESL[L]);
   const row=mode==='casa'?doRow(s):`<div class="row"><button class="ghost" data-a="skip">Pular −1</button><button data-a="timer">Iniciar</button><button data-a="end">Feito</button></div>`;
   open(`${top('B',L)}<div class="bd"><p class="lead">${lead}</p>
   <div class="dz2"><div class="body" id="body">${bodySVG('',gen,G)}</div><div class="rl">
@@ -621,10 +705,10 @@ function dice(L,d,mode){
    <div class="reel2">${ic(PIN)}<div><small>Onde</small><b id="r2">…</b></div></div>
    <div class="reel2">${ic(STAR)}<div><small>Como</small><b id="r4">…</b></div></div>
    <div class="reel2">${ic(CLOCK)}<div><small>Tempo</small><b id="r3">…</b></div></div></div></div>
-  <p class="big" id="bTxt" style="font-size:20px;visibility:hidden">.</p><div id="bRow" style="visibility:hidden">${timerBox(s)}${row}</div></div>`);
+  <p class="big" id="bTxt" style="font-size:20px;visibility:hidden">.</p><p class="btp" id="bTip" style="visibility:hidden">.</p><div id="bRow" style="visibility:hidden">${timerBox(s)}${row}</div></div>`);
   let k=0;const sp=setInterval(()=>{const ra=rnd(ACTL[L]),rp=pt(rnd(PARTS[L]));$('i1').innerHTML=ic(AIC[ra]);$('r1').textContent=ra;$('r2').textContent=rp;$('r4').textContent=rnd(md(ra));$('body').innerHTML=bodySVG(rp,gen,G);$('r3').textContent=durR(rnd(TIMESL[L]));
    if(++k>14){clearInterval(sp);$('i1').innerHTML=ic(AIC[a]);$('r1').textContent=a;$('r2').textContent=p;$('r4').textContent=m;$('r3').textContent=durR(s);$('body').innerHTML=bodySVG(p,gen,G);$('body').classList.add('lit');
-    $('bTxt').textContent=p==='onde ele(a) escolher'?`${a} ${T.n} onde ${G==='m'?'ele':'ela'} escolher, ${m}, por ${durT(s)}.`:`${a} ${p} de ${T.n} ${m} por ${durT(s)}.`;$('bTxt').style.visibility='visible';$('bRow').style.visibility='visible'}},90);
+    $('bTxt').textContent=p==='onde ele(a) escolher'?`${a} ${T.n} onde ${G==='m'?'ele':'ela'} escolher, ${m}, por ${durT(s)}.`:`${a} ${p} de ${T.n} ${m} por ${durT(s)}.`;$('bTxt').style.visibility='visible';{const q=p==='o peito'?BTIP[G==='m'?'pm':'pf']:p==='onde ele(a) escolher'?BTIP.esc:BTIP[p];if(q){$('bTip').innerHTML=`<b>Dica:</b> ${esc(q[0])} <i>${esc(q[1])}</i>`;$('bTip').style.visibility='visible'}else $('bTip').remove()}$('bRow').style.visibility='visible'}},90);
 }
 const ARTS={T:[['T',46,4,3.2,0,1],['C',12,52,.9,0,.5],['C',104,48,1,0,.5]],D:[['D',50,6,3.2,0,1],['D',20,42,1.6,-15,.55],['D',98,46,1.3,14,.45]],Q:[['Q',26,16,2.6,-12,.85],['Q',58,22,2.6,10,1],['C',102,6,1,0,.5]],
  M:[['M',38,10,3.1,0,1],['C',104,4,1,0,.6],['C',16,56,.8,0,.5]],B:[['B',24,20,2.5,-14,.85],['B',64,10,2.6,12,1]],
@@ -647,9 +731,10 @@ $('sheet').addEventListener('click',e=>{
   else if(a==='spin'){dice(st.L,st.ok?1-cur:cur,st.ok?'premio':'erro')}
   else if(a==='move'){close();const d=st.t==='A'?2:-2;walk(d,true)}
   else if(a==='end0'){close()}
+  else if(a==='mdone'){P.forEach(p=>p.f++);render();sfx.coin();coinFly(0);coinFly(1);close();turnN++;cur=1-cur;if(P[cur].pos>=N-1)cur=1-cur;if(P.every(p=>p.pos>=N-1)){finish();return}render()}
   else if(a==='phase'){close();if(st.skipCell){st.skipCell=false;nextTurn()}else cell()}
   else if(a==='prize'){endPick(+b.dataset.i)}
-  else if(a==='again'){P.forEach(p=>{p.pos=0;p.f=0;p.ph=0});cur=0;for(const k in decks)delete decks[k];aulaVista=[false,false,false,false];close();render();face(1);aulaInicio()}
+  else if(a==='again'){P.forEach(p=>{p.pos=0;p.f=0;p.ph=0});cur=0;for(const k in decks)delete decks[k];aulaVista=[false,false,false,false];calcWish();close();render();face(1);aulaInicio()}
 });
 
 /* turno */
@@ -676,7 +761,8 @@ function land(bonus){
 }
 function nextTurn(){
   if(P.every(p=>p.pos>=N-1)){finish();return}
-  cur=1-cur;if(P[cur].pos>=N-1)cur=1-cur;render();
+  if(P[cur].pos<N-1&&tryMatch())return;
+  turnN++;cur=1-cur;if(P[cur].pos>=N-1)cur=1-cur;render();
 }
 function roll(){
   if(busy)return;busy=true;$('rollBtn').disabled=true;sfx.dice();
@@ -693,11 +779,11 @@ function finish(){
 }
 function endPick(i){
   const e=st.end,bd=$('endBd');
-  if(i>=0)picks.push(PREMIOS[i]);
+  const PR2=flt(PREMIOS,x=>okT(x));if(i>=0)picks.push(PR2[i]);
   if(picks.length>=(e.tie?2:1)){
     bd.innerHTML=(e.tie?P.map((p,j)=>`<p class="lead">${esc(P[1-j].n)} faz para ${esc(p.n)}:</p><p class="big" style="font-size:21px">${esc(picks[j])}</p>`).join(''):`<p class="lead">${esc(P[1-e.w].n)} tem que fazer para ${esc(P[e.w].n)}:</p><p class="big">${esc(picks[0])}</p>`)+`<p class="lead">Sem pular essa. A noite é de vocês.</p><div class="row"><button data-a="again">Jogar de novo</button></div>`;return}
   const who=e.tie?P[picks.length]:P[e.w],los=e.tie?P[1-picks.length]:P[1-e.w];
-  bd.innerHTML=`<p class="res">${e.tie?'Empate!':esc(P[e.w].n)+' venceu!'}</p><p class="lead">${e.tie?'Cada um escolhe o que o outro vai fazer. ':`${esc(los.n)} perdeu e vai fazer o que ${esc(who.n)} quiser. `}${esc(who.n)}, escolha:</p><div class="opts">${PREMIOS.map((x,k)=>`<button data-a="prize" data-i="${k}">${esc(x)}</button>`).join('')}</div>`;
+  bd.innerHTML=`<p class="res">${e.tie?'Empate!':esc(P[e.w].n)+' venceu!'}</p><p class="lead">${e.tie?'Cada um escolhe o que o outro vai fazer. ':`${esc(los.n)} perdeu e vai fazer o que ${esc(who.n)} quiser. `}${esc(who.n)}, escolha:</p><div class="opts">${PR2.map((x,k)=>`<button data-a="prize" data-i="${k}">${esc(x)}</button>`).join('')}</div>`;
 }
 
 $('rollBtn').onclick=roll;
@@ -710,7 +796,7 @@ $('startBtn').onclick=()=>{
   setLen(+document.querySelector('#durSel .on').dataset.p);try{localStorage.setItem('snd-dur',String(PER))}catch(e){}
   document.querySelectorAll('.fld .sx').forEach(x=>{P[+x.dataset.p].g=x.querySelector('.on').dataset.g});
   try{localStorage.setItem('snd-nomes',JSON.stringify([a,b]))}catch(e){}
-  $('home').classList.remove('show');render();aulaInicio();
+  $('home').classList.remove('show');render();wishScreen(0);
 };
 try{const s=JSON.parse(localStorage.getItem('snd-nomes')||'null');if(s){$('n1').value=s[0];$('n2').value=s[1]}}catch(e){}
 legend();face(1);render();somBtn();intro();
