@@ -261,6 +261,23 @@ svg.path{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .chip span{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--k)}.chip svg{width:13px;height:13px;fill:#fff}
 .sx.dz.md{grid-template-columns:1fr 1fr}
 #home .hm{gap:9px;padding:14px 20px}#home .logo svg{width:60px;height:60px}#home .logo h1{font-size:38px}#home .logo{gap:2px}#home .fld{padding:4px 4px 4px 12px}#home .fld input{padding:7px 4px}#home .sx.dz button{min-height:46px}#home .rules{gap:4px;font-size:13px}#home #startBtn{min-height:50px}
+.hb3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.hb3 button{min-height:58px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:13px;line-height:1.1}
+.hb3 svg{width:20px;height:20px;fill:var(--gold)}.hb3 small{font-size:10px;font-weight:700;color:var(--mut)}.hb3 button:disabled{opacity:.55}
+#lib{background:radial-gradient(120% 70% at 50% 0%,#7a1a36,#2a0912 70%);z-index:7;padding:0}
+.lb{width:min(440px,100%);height:100dvh;display:flex;flex-direction:column;gap:10px;padding:14px 16px 16px}
+.lh{display:flex;align-items:center;gap:8px}.lh .wt{flex:1}
+.lg3{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:9px;align-content:center;max-height:440px;margin:auto 0}
+.lt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:0;padding:8px 4px;font-size:13.5px;line-height:1.15;background:rgba(255,255,255,.07);color:var(--ink);box-shadow:none;border:1px solid rgba(255,255,255,.08)}
+.lt span{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--k)}.lt svg{width:21px;height:21px;fill:#fff}
+.lc{flex:1;min-height:0;display:flex;flex-direction:column;gap:9px;justify-content:center;overflow:auto}
+.lk{font-weight:800;letter-spacing:2px;font-size:11px;color:#5eead4}.lhd{margin:0;font-weight:800;color:var(--gold);font-size:15px}
+.lp{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:14.5px;line-height:1.38}
+.lrules{margin:2px 0}
+.rsw{position:relative;flex:1;min-height:0;max-height:360px;margin:auto 0;border-radius:22px;overflow:hidden;background:linear-gradient(175deg,#4a0f22,#26070f);border:1px solid rgba(244,196,106,.45);box-shadow:0 20px 40px rgba(0,0,0,.45)}
+.rsc{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:20px;text-align:center}.rsc small{font-weight:800;letter-spacing:2px;font-size:11px;color:var(--gold)}
+#rsCv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+.hb3 button{position:relative}.hb3 button.dot::after{content:"";position:absolute;top:7px;right:9px;width:10px;height:10px;border-radius:50%;background:#ff4d6d;box-shadow:0 0 0 2px #2a0912}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -299,14 +316,12 @@ svg.path{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
   <div class="dur"><p>Duração da partida</p><div class="sx dz" id="durSel"><button data-p="7">Rápida<small>~20 min</small></button><button data-p="14" class="on">Normal<small>~40 min</small></button><button data-p="21">Longa<small>~1 hora</small></button></div></div>
   <p class="err" id="nErr"></p>
   <button id="startBtn">Jogar</button>
-  <div class="rules">
-    <div><span class="coin"></span>Acertou ou cumpriu, ganha ficha. No fim, quem perdeu faz o que quem ganhou quiser.</div>
-    <div><svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7-6.3-3.6L5.7 21l1.5-7L2 9.3l7-.8z"/></svg>Errou, paga prenda. A cada fase nova, tira uma peça de roupa.</div>
-    <div><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.6-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6C19 16.4 12 21 12 21z"/></svg>Pode pular qualquer desafio, mas pular custa 1 ficha.</div>
-  </div>
+  <div class="hb3"><button class="ghost" id="hbComo"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 15.5a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4zm1.3-5.1V13h-2.4v-1.6c0-1.4 2.6-1.8 2.6-3.3a1.5 1.5 0 0 0-3-.1H8.1a3.9 3.9 0 0 1 7.8.1c0 2.4-2.6 2.8-2.6 4.3z"/></svg>Como jogar</button><button class="ghost" id="hbAulas"><svg viewBox="0 0 24 24"><path d="M2 5.5C5 4.3 8.5 4.4 11 6.3V20c-2.5-1.8-6-1.9-9-.8zM22 5.5c-3-1.2-6.5-1.1-9 .8V20c2.5-1.8 6-1.9 9-.8z"/></svg>Aulas</button><button class="ghost" id="hbRasp"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zm3 3v10h10V7zm2 2h6v2H9zm0 4h4v2H9z"/></svg>Raspadinha<small>do dia</small></button></div>
+
 </div></div>
 
 <div class="ov" id="wish"></div>
+<div class="ov" id="lib"></div>
 <div class="ov" id="sheet"><div class="c3"><div class="card" id="card"><div class="face front" id="front"></div><div class="face back" id="back"></div></div></div></div>
 
 <script>
@@ -434,7 +449,7 @@ function wishScreen(j){
 }
 function calcWish(){BLOCK=new Set();MATCH=[];lastMatch=-9;turnN=0;WISH.forEach(w=>{const a=ANS[0][w.k],b=ANS[1][w.k];if(a==='n'||b==='n')BLOCK.add(w.k);else if(a==='s'&&b==='s')MATCH.push(w)});MATCH.sort(()=>Math.random()-.5)}
 function wishDone(skip){
-  if(skip){BLOCK=new Set();MATCH=[]}else calcWish();
+  if(skip){BLOCK=new Set();MATCH=[]}else{calcWish();try{localStorage.setItem('snd-block',JSON.stringify([...BLOCK]))}catch(e){}}
   const o=$('wish');
   if(skip){o.classList.remove('show');aulaInicio();return}
   o.innerHTML=`<div class="wb wc"><p class="wt">Tudo combinado!</p><p class="ws">${MATCH.length?`Vocês têm <b>${MATCH.length}</b> desejo${MATCH.length>1?'s':''} em comum. Eles vão aparecer de surpresa durante o jogo.`:'Nenhum desejo em comum desta vez, mas o jogo continua quente.'}${BLOCK.size?`<br><br>${BLOCK.size} ${BLOCK.size>1?'itens ficaram':'item ficou'} fora do jogo, sem dizer de quem foi o não.`:''}</p><button id="wGo">Começar o jogo</button></div>`;
@@ -450,7 +465,7 @@ function tryMatch(){
   return true;
 }
 
-const AULAS=[
+/*AULAS_TEC*/const AULAS=[
  {h:'O desejo vem depois do toque',e:'Em muitas mulheres, sobretudo em relações longas, a vontade não aparece antes: ela surge depois que o carinho começa. Por isso a pressa atrapalha e o toque sem objetivo ajuda.',f:'Basson, J Sex Marital Ther, 2000; Masters e Johnson',n:'Sem pressa: beijos e toques pelo corpo, sem tirar a roupa e sem ir direto às partes íntimas.'},
  {h:'Leve, e pergunte',e:'A maioria das mulheres prefere toque leve a médio na região íntima, e dois terços preferem movimentos para cima e para baixo. Mas cada corpo é um: a melhor técnica é perguntar.',f:'Herbenick et al., J Sex Marital Ther, 2018',n:'Toque por cima da roupa íntima e pergunte sempre: mais leve, igual ou mais forte?'},
  {h:'Toque junto',e:'Só 18% das mulheres chegam ao orgasmo só com a penetração. Cerca de 7 em cada 10 têm mais prazer quando o clitóris é estimulado ao mesmo tempo, pela mão dele ou dela.',f:'Herbenick et al., 2018; Hensel et al., PLoS One, 2021',n:'Mãos sempre ocupadas: quando houver penetração, o clitóris também recebe atenção.'},
@@ -458,6 +473,78 @@ const AULAS=[
 ];
 let aulaVista=[false,false,false,false];
 const aulaHTML=L=>{const a=AULAS[L];return `<div class="aula"><small>AULA DA FASE</small><b>${esc(a.h)}</b><p>${esc(a.e)}</p><p class="src">Fonte: ${esc(a.f)}</p><div class="an"><span>Nesta fase:</span> ${esc(a.n)}</div></div>`};
+
+const TECI={"B": ["#8b5cf6", `<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 5v5.6l3.8 2.3-1 1.7L11 13.7V7z"/></svg>`], "T": ["#14b8a6", `<svg viewBox="0 0 24 24"><path d="M9 2.5a1.5 1.5 0 0 1 3 0V10h.5V3.5a1.5 1.5 0 0 1 3 0V10h.5V5.5a1.5 1.5 0 0 1 3 0V14c0 4.4-3 8-7.5 8-3 0-4.8-1.4-6.3-3.6L2.3 13a1.6 1.6 0 0 1 2.6-1.8L7.5 14V4.5a1.5 1.5 0 0 1 1.5-2z"/></svg>`], "Q": ["#ff5f9e", `<svg viewBox="0 0 24 24"><path d="M2 11c2.5-4 5.5-5.5 7.5-4.2.9.6 1.6.8 2.5.2.9-.6 1.6-.4 2.5-.2 2 1.3 5 .2 7.5 4.2-2.6 4.5-6 7-10 7S4.6 15.5 2 11zm3.2.3c2.6.9 4.8 1.3 6.8 1.3s4.2-.4 6.8-1.3c-2.6-.3-4.4-.7-6.8-.7s-4.2.4-6.8.7z"/></svg>`], "D": ["#e53950", `<svg viewBox="0 0 24 24"><path d="M2 11c2.5-4 5.5-5.5 7.5-4.2.9.6 1.6.8 2.5.2.9-.6 1.6-.4 2.5-.2 2 1.3 5 .2 7.5 4.2-2.6 4.5-6 7-10 7S4.6 15.5 2 11zm3.2.3c2.6.9 4.8 1.3 6.8 1.3s4.2-.4 6.8-1.3c-2.6-.3-4.4-.7-6.8-.7s-4.2.4-6.8.7z"/></svg>`], "C": ["#f59e0b", `<svg viewBox="0 0 24 24"><path d="M6 2h12v2h-1v3.5c0 2-1.4 3.4-3.3 4.5 1.9 1.1 3.3 2.5 3.3 4.5V20h1v2H6v-2h1v-3.5c0-2 1.4-3.4 3.3-4.5C8.4 10.9 7 9.5 7 7.5V4H6zm3 2v3.5c0 1.2 1 2.2 3 3.3 2-1.1 3-2.1 3-3.3V4z"/></svg>`], "M": ["#3b82f6", `<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 3a7 7 0 1 1 0 14 7 7 0 0 1 0-14zm0 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm0 2.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z"/></svg>`], "A": ["#22c55e", `<svg viewBox="0 0 24 24"><path d="M12 2s7 7.6 7 12.5A7 7 0 0 1 5 14.5C5 9.6 12 2 12 2zm-3.5 12a1 1 0 0 0-1 1 4.5 4.5 0 0 0 4.5 4.5 1 1 0 0 0 0-2A2.5 2.5 0 0 1 9.5 15a1 1 0 0 0-1-1z"/></svg>`], "V": ["#c33363", `<svg viewBox="0 0 24 24"><path d="M12 21s-7-4.6-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6C19 16.4 12 21 12 21z"/></svg>`]};
+const TEC=[
+ {t:'Preliminares',i:'B',h:'Mais tempo do que se imagina',p:['Homens e mulheres querem quase o mesmo tempo de preliminares: uns 18 a 19 minutos. E os dois acham que fazem menos do que gostariam.','A maioria das mulheres diz que ir esquentando com calma deixa o orgasmo melhor.'],n:'Combinem uma noite em que nada passa para o próximo passo antes de 15 minutos de beijos e carícias.',f:'Miller e Byers, J Sex Research, 2004; Herbenick et al., J Sex Marital Ther, 2018'},
+ {t:'Como tocar nela',i:'T',h:'Suave, e do jeito dela',p:['O clitóris tem mais de 10 mil fibras nervosas numa área pequena. Por isso, comece suave.','Dois terços das mulheres preferem movimentos para cima e para baixo; cerca de metade gosta de círculos.','A maioria prefere pressão leve a média, mas isso muda muito de uma mulher para outra.'],n:'Ela coloca a mão sobre a dele e mostra o ritmo e a pressão que gosta.',f:'Uloko et al., J Sex Med, 2023; Herbenick et al., J Sex Marital Ther, 2018'},
+ {t:'Oral nela',i:'Q',h:'Sem pressa de chegar lá',p:['Só 18% das mulheres chegam ao orgasmo só com a penetração. Mão e boca fazem diferença.','Mulheres que recebem oral chegam ao orgasmo com mais frequência.','O clitóris é muito sensível: comece em volta, pelas coxas e pelos lábios, antes de ir direto.'],n:'Língua macia e larga, de baixo para cima. Ela diz "mais leve", "igual" ou "mais forte".',f:'Herbenick et al., J Sex Marital Ther, 2018; Frederick et al., Arch Sex Behav, 2018'},
+ {t:'Oral nele',i:'D',h:'Quem faz, conduz',p:['A cabeça do pênis é a parte mais sensível: comece por ela, com calma.','Segurar pela base com a mão controla a profundidade e evita o engasgo.','Combinar antes como termina tira a ansiedade de quem faz.','Homens e mulheres satisfeitos dão e recebem mais oral.'],n:'Ele deita com as mãos atrás da cabeça. Ela decide ritmo, profundidade e pausas.',f:'WebMD; Frederick et al., J Sex Research, 2017'},
+ {t:'Durar mais',i:'C',h:'Treino que funciona',p:['Pare e recomece: ele é estimulado até sentir que está perto, para até a sensação passar e recomeça.','Aperto: em vez de só parar, aperta-se o pênis por alguns segundos, até a vontade passar.','Em estudos com essas técnicas, o tempo aumentou de 7 a 9 minutos, mas os estudos ainda são pequenos.','Num programa de 12 semanas de treino do assoalho pélvico, 82% dos homens ganharam controle.'],n:'Hoje: ele avisa "perto" e vocês param juntos por 30 segundos. Repitam três vezes.',f:'Semans, 1956; Masters e Johnson, 1970; Cooper et al., Sex Med, 2015; Pastore et al., Ther Adv Urol, 2014'},
+ {t:'Ponto G',i:'M',h:'Mito ou verdade?',p:['Uma revisão de 60 anos de estudos não achou uma estrutura própria chamada ponto G.','Mesmo assim, a maioria das mulheres acredita nele, e muitas sentem prazer na parede da frente da vagina.','Hoje se fala numa região de prazer onde clitóris, uretra e vagina ficam juntos, e não num botão igual para todas.'],n:'Sem caça ao botão: na penetração, ela ajusta o quadril (levanta, abaixa, gira) até achar onde é melhor. 88% das mulheres fazem isso.',f:'Kilchevsky et al., J Sex Med, 2012; Vieira-Baptista et al., Sex Med, 2021; Hensel et al., PLoS One, 2021'},
+ {t:'Massagem sensual',i:'A',h:'Devagar e sem objetivo',p:['A pele tem fibras do carinho que respondem ao toque leve e lento, de 1 a 10 cm por segundo.','Casais casados que trocaram massagens 3 vezes por semana tiveram mais ocitocina, o hormônio do vínculo, e menos estresse.','Focar nas sensações, sem pressa de chegar aos genitais, é a base do "foco sensorial", técnica usada por terapeutas sexuais.'],n:'10 minutos: um massageia, o outro só recebe e diz o que gosta. Depois troquem.',f:'Löken et al., Nat Neurosci, 2009; Holt-Lunstad et al., Psychosom Med, 2008; Masters e Johnson, 1970'},
+ {t:'Orgasmo dela e o depois',i:'V',h:'Ela primeiro, e carinho no fim',p:['95% dos homens quase sempre chegam ao orgasmo; entre as mulheres, só 65%.','Elas chegam mais lá quando há beijo profundo, mão e oral, e não só penetração.','Carinho depois do sexo aumenta a satisfação sexual e com a relação, e o efeito ainda aparecia 3 meses depois.'],n:'Ela primeiro. E, no fim, 5 minutos de abraço e conversa antes de pegar o celular.',f:'Frederick et al., Arch Sex Behav, 2018; Muise et al., Arch Sex Behav, 2014'}];
+const RASP=[["Antes de alguém sair de casa, beijo de 10 segundos, sem pressa.", "Casais que passaram a se beijar mais ficaram menos estressados e mais satisfeitos.", "Floyd et al., 2009"], ["No meio do dia, mande uma mensagem provocante contando o que você quer fazer hoje à noite.", "Casais satisfeitos mandam mensagens provocantes ao longo do dia.", "Frederick et al., J Sex Research, 2017"], ["Diga \"eu te amo\" olhando nos olhos, num momento qualquer, sem estar de saída."], ["Abraço apertado de 20 segundos quando vocês se encontrarem hoje."], ["Por mensagem, escolham juntos a posição de hoje à noite.", null, null, "posicao"], ["Hoje, durmam sem roupa."], ["Banho juntos hoje.", null, null, "banho"], ["Na frente do espelho, elogie em voz alta uma parte do corpo do seu amor."], ["Deixe um bilhete escondido com uma promessa para a noite."], ["Hoje à noite: 10 minutos de massagem nas costas, sem pedir nada em troca.", "Massagem frequente entre casados aumentou a ocitocina e baixou o estresse.", "Holt-Lunstad et al., 2008"], ["Na hora de dormir, conchinha por 5 minutos antes de virar para o lado."], ["Num momento comum, como na cozinha, sussurre no ouvido algo que você deseja."], ["Escolham a roupa íntima um do outro para hoje."], ["Hoje à noite, só beijos por 5 minutos antes de qualquer outra coisa.", "Homens e mulheres querem mais tempo de preliminares do que costumam ter.", "Miller e Byers, 2004"], ["Conte uma lembrança de uma noite especial de vocês dois."], ["Escreva 3 coisas que você ama no corpo do seu amor e entregue à noite."], ["Hoje à noite, só luz baixa ou vela no quarto.", "Casais satisfeitos preparam o clima com mais frequência.", "Frederick et al., J Sex Research, 2017"], ["Mande só esta mensagem: \"Hoje eu mando.\" À noite, o outro obedece.", null, null, "mando"], ["Um beijo de surpresa na nuca, em algum momento do dia."], ["Hoje à noite, um cubo de gelo passeando pelo corpo.", null, null, "gelo"], ["Hoje à noite, massagem com óleo.", null, null, "oleo"], ["Hoje à noite, um de vocês fica de olhos vendados por 5 minutos.", null, null, "venda"], ["Hoje à noite, strip-tease de uma música.", null, null, "strip"], ["Pergunte por mensagem: \"Do que você mais gostou da última vez?\""], ["Cada um escolhe um lugar do corpo para ganhar beijos hoje à noite."], ["Elogie algo no seu amor que não tenha a ver com aparência."], ["Sem celular na cama hoje: 15 minutos só de conversa e carinho."], ["Na hora do almoço, ligue (não mande mensagem) só para dizer que está com saudade."], ["Hoje à noite, usem lubrificante.", null, null, "lub"], ["Fiquem 2 minutos se olhando nos olhos, sem falar. Depois, um beijo."], ["Dancem uma música agarradinhos na sala."], ["Escolham uma aula do jogo e leiam juntos hoje.", "As aulas estão na tela inicial, no botão Aulas.", null], ["Combinem uma noite de Só Nós Dois para esta semana."], ["Mande um áudio de 10 segundos dizendo do que mais sentiu falta hoje."], ["Cada vez que passar perto hoje, um toque leve no braço ou nas costas."], ["Hoje, durmam abraçados."], ["Hoje à noite, preliminares que terminam perto do limite e param: amanhã tem mais.", null, null, "limite"], ["Mande uma mensagem dizendo qual foi o melhor beijo que vocês já deram."]];
+
+const today=()=>new Date().toLocaleDateString('sv');
+function raspState(){let st={};try{st=JSON.parse(localStorage.getItem('snd-rasp')||'{}')}catch(e){}
+  if(st.d!==today()){let bl=[];try{bl=JSON.parse(localStorage.getItem('snd-block')||'[]')}catch(e){}
+    const ok=i=>{const r=RASP[i];return !(r[3]&&bl.includes(r[3]))};let seen=(st.seen||[]).filter(i=>i<RASP.length);
+    let pool=RASP.map((_,i)=>i).filter(i=>ok(i)&&!seen.includes(i));if(!pool.length){seen=[];pool=RASP.map((_,i)=>i).filter(ok)}
+    const i=pool[Math.floor(Math.random()*pool.length)];seen.push(i);st={d:today(),i,done:false,seen};try{localStorage.setItem('snd-rasp',JSON.stringify(st))}catch(e){}}
+  return st}
+function raspDot(){const b=$('hbRasp');if(!b)return;let st={};try{st=JSON.parse(localStorage.getItem('snd-rasp')||'{}')}catch(e){}b.classList.toggle('dot',!(st.d===today()&&st.done))}
+function raspa(){
+  const st=raspState(),r=RASP[st.i],o=libO();
+  const dt=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
+  o.innerHTML=`<div class="lb"><div class="lh"><p class="wt">Raspadinha do dia</p><button class="wsk" data-l="x">Fechar</button></div><p class="ws">${esc(dt.charAt(0).toUpperCase()+dt.slice(1))}</p>
+  <div class="rsw"><div class="rsc"><small>DESAFIO DE HOJE</small><p class="big">${esc(r[0])}</p>${r[1]?`<p class="exp">${esc(r[1])}</p>`:''}${r[2]?`<p class="src">Fonte: ${esc(r[2])}</p>`:''}</div>${st.done?'':'<canvas id="rsCv"></canvas>'}</div>
+  <p class="ws" id="rsH" style="text-align:center">${st.done?'Amanhã tem outra. Façam ainda hoje!':'Raspe com o dedo para descobrir.'}</p></div>`;
+  o.classList.add('show');
+  if(st.done)return;
+  const cv=$('rsCv'),box=cv.parentNode.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=box.width*d;cv.height=box.height*d;
+  const c=cv.getContext('2d');c.scale(d,d);const g=c.createLinearGradient(0,0,box.width,box.height);g.addColorStop(0,'#cfc6c9');g.addColorStop(.5,'#f3eef0');g.addColorStop(1,'#b8adb1');
+  c.fillStyle=g;c.fillRect(0,0,box.width,box.height);c.fillStyle='rgba(120,30,60,.10)';for(let y=0;y<box.height;y+=14)for(let x=(y/14%2)*14;x<box.width;x+=28)c.fillRect(x,y,6,6);
+  c.fillStyle='#7a1a36';c.font='800 22px Nunito,sans-serif';c.textAlign='center';c.fillText('RASPE AQUI',box.width/2,box.height/2-4);c.font='600 14px Nunito,sans-serif';c.fillText('o desafio de hoje',box.width/2,box.height/2+20);
+  c.globalCompositeOperation='destination-out';let down=false,last=null,n=0;
+  const pt=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+  const draw=p=>{c.lineWidth=46;c.lineCap='round';c.beginPath();c.moveTo(...(last||p));c.lineTo(...p);c.stroke();c.beginPath();c.arc(p[0],p[1],23,0,7);c.fill();last=p;if(++n%6===0)tick()};
+  const check=()=>{const im=c.getImageData(0,0,cv.width,cv.height).data;let cl=0,t=0;for(let i=3;i<im.length;i+=64){t++;if(im[i]===0)cl++}
+    if(cl/t>.5){st.done=true;try{localStorage.setItem('snd-rasp',JSON.stringify(st))}catch(e){}cv.style.transition='opacity .5s';cv.style.opacity=0;setTimeout(()=>cv.remove(),500);sfx.win();hearts(18);$('rsH').textContent='Amanhã tem outra. Façam ainda hoje!';raspDot()}};
+  cv.onpointerdown=e=>{down=true;last=null;cv.setPointerCapture(e.pointerId);draw(pt(e))};
+  cv.onpointermove=e=>{if(down)draw(pt(e))};
+  cv.onpointerup=cv.onpointercancel=()=>{down=false;last=null;check()};
+}
+const libO=()=>$('lib');
+function libClose(){libO().classList.remove('show');raspDot()}
+function libGrid(){
+  const o=libO();
+  o.innerHTML=`<div class="lb"><div class="lh"><p class="wt">Aulas</p><button class="wsk" data-l="x">Fechar</button></div><p class="ws">Técnicas com base em pesquisa. Leiam juntos.</p><div class="lg3">${TEC.map((a,k)=>`<button class="lt" data-l="${k}" style="--k:${TECI[a.i][0]}"><span>${TECI[a.i][1]}</span>${esc(a.t)}</button>`).join('')}<button class="lt" data-l="f" style="--k:var(--gold2)"><span>${IC.C}</span>Aulas das fases</button></div></div>`;
+  o.classList.add('show');
+}
+function libLesson(k){
+  const o=libO(),n=TEC.length+4;k=(k+n)%n;
+  let body;
+  if(k<TEC.length){const a=TEC[k];body=`<small class="lk">AULA ${k+1} DE ${TEC.length}</small><p class="wt">${esc(a.t)}</p><p class="lhd">${esc(a.h)}</p><ul class="lp">${a.p.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="an"><span>Na prática:</span> ${esc(a.n)}</div><p class="src">Fonte: ${esc(a.f)}</p>`}
+  else{const L=k-TEC.length,a=AULAS[L];body=`<small class="lk">AULA DA FASE ${L+1} · ${esc(LV[L].n.toUpperCase())}</small><p class="wt">${esc(a.h)}</p><ul class="lp"><li>${esc(a.e)}</li></ul><div class="an"><span>Nesta fase:</span> ${esc(a.n)}</div><p class="src">Fonte: ${esc(a.f)}</p>`}
+  o.innerHTML=`<div class="lb"><div class="lh"><button class="wsk" data-l="g">‹ Aulas</button><span style="flex:1"></span><button class="wsk" data-l="x">Fechar</button></div><div class="lc">${body}</div><div class="row"><button class="ghost" data-l="${k-1}">‹ Anterior</button><button data-l="${k+1}">Próxima ›</button></div></div>`;
+}
+function comoJogar(){
+  const o=libO();
+  o.innerHTML=`<div class="lb"><div class="lh"><p class="wt">Como jogar</p><button class="wsk" data-l="x">Fechar</button></div><div class="lc">
+  <p class="lhd">Trilha ou Baralho</p><p class="exp">Na Trilha, cada um joga o dado e anda pelas casas. No Baralho, cada um puxa uma carta. Os dois passam pelas 4 fases: Provocação, Toque, Sedução e Fogo.</p>
+    <div class="rules lrules">
+    <div><span class="coin"></span>Acertou ou cumpriu, ganha ficha. No fim, quem perdeu faz o que quem ganhou quiser.</div>
+    <div><svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7-6.3-3.6L5.7 21l1.5-7L2 9.3l7-.8z"/></svg>Errou, paga prenda. A cada fase nova, tira uma peça de roupa.</div>
+    <div><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.6-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6C19 16.4 12 21 12 21z"/></svg>Pode pular qualquer desafio, mas pular custa 1 ficha.</div>
+  </div>
+  <p class="lhd">Desejos secretos</p><p class="exp">Antes de começar, cada um marca em segredo o que topa. Se os dois disserem sim, vira surpresa no jogo; um não tira o item do jogo.</p></div>
+  <div class="row"><button data-l="x">Entendi</button></div></div>`;
+  o.classList.add('show');
+}
+document.addEventListener('click',e=>{const b=e.target.closest('#lib [data-l]');if(!b)return;const v=b.dataset.l;
+  if(v==='x')libClose();else if(v==='g')libGrid();else if(v==='f')libLesson(TEC.length);else libLesson(+v)});
+
 function aulaInicio(){aulaVista[0]=true;open(`${top('T',0,'Fase 1 · '+LV[0].n)}<div class="bd">${aulaHTML(0)}<div class="row"><button data-a="end0">Vamos começar</button></div></div>`);$('front').querySelector('.top b').textContent='Fase '+LV[0].n}
 const PREMIOS=['Sexo oral em mim, se os dois toparam','Strip-tease só para mim, do jeito que eu pedir','Me dar prazer só com as mãos até eu mandar parar','Ficar de olhos vendados e me deixar fazer o que eu quiser','Transar na posição que eu escolher','Me levar quase ao limite e parar, três vezes, antes de deixar eu chegar lá','Banho juntos, e você me ensaboa inteiro(a)','O que eu quiser (digo na hora)'];
 const ACT=['Beije','Massageie','Acaricie','Sopre','Mordisque','Lamba'];
@@ -848,6 +935,7 @@ function endPick(i){
 }
 
 $('rollBtn').onclick=roll;
+$('hbAulas').onclick=libGrid;$('hbRasp').onclick=raspa;raspDot();$('hbComo').onclick=comoJogar;
 try{const m=localStorage.getItem('snd-modo');if(m)document.querySelectorAll('#modSel button').forEach(b=>b.classList.toggle('on',b.dataset.m===m))}catch(e){}
 try{const d=localStorage.getItem('snd-dur');if(d)document.querySelectorAll('#durSel button').forEach(b=>b.classList.toggle('on',b.dataset.p===d))}catch(e){}
 document.querySelectorAll('.sx button').forEach(b=>b.onclick=()=>{b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))});
