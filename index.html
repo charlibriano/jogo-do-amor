@@ -277,7 +277,7 @@ svg.path{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .rsw{position:relative;flex:1;min-height:0;max-height:360px;margin:auto 0;border-radius:22px;overflow:hidden;background:linear-gradient(175deg,#4a0f22,#26070f);border:1px solid rgba(244,196,106,.45);box-shadow:0 20px 40px rgba(0,0,0,.45)}
 .rsc{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:20px;text-align:center}.rsc small{font-weight:800;letter-spacing:2px;font-size:11px;color:var(--gold)}
 #rsCv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
-.hb3 button{position:relative}.hb3 button.dot::after{content:"";position:absolute;top:7px;right:9px;width:10px;height:10px;border-radius:50%;background:#ff4d6d;box-shadow:0 0 0 2px #2a0912}
+.hb3 button{position:relative}.hb3 button.nov::after{content:"";position:absolute;top:7px;right:9px;width:10px;height:10px;border-radius:50%;background:#ff4d6d;box-shadow:0 0 0 2px #2a0912}
 .lt em{font-style:normal;font-size:11px;font-weight:800;color:var(--mut);margin-top:-2px}.lt em.ok{color:#5eead4}
 .ldt{display:flex;gap:5px;margin:-2px 0 2px}.ldt i{width:22px;height:5px;border-radius:3px;background:rgba(255,255,255,.18)}.ldt i.rd{background:rgba(94,234,212,.55)}.ldt i.on{background:var(--gold)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -487,7 +487,7 @@ function raspState(){let st={};try{st=JSON.parse(localStorage.getItem('snd-rasp'
     let pool=RASP.map((_,i)=>i).filter(i=>ok(i)&&!seen.includes(i));if(!pool.length){seen=[];pool=RASP.map((_,i)=>i).filter(ok)}
     const i=pool[Math.floor(Math.random()*pool.length)];seen.push(i);st={d:today(),i,done:false,seen};try{localStorage.setItem('snd-rasp',JSON.stringify(st))}catch(e){}}
   return st}
-function raspDot(){const b=$('hbRasp');if(!b)return;let st={};try{st=JSON.parse(localStorage.getItem('snd-rasp')||'{}')}catch(e){}b.classList.toggle('dot',!(st.d===today()&&st.done))}
+function raspDot(){const b=$('hbRasp');if(!b)return;let st={};try{st=JSON.parse(localStorage.getItem('snd-rasp')||'{}')}catch(e){}b.classList.toggle('nov',!(st.d===today()&&st.done))}
 function raspa(){
   const st=raspState(),r=RASP[st.i],o=libO();
   const dt=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
